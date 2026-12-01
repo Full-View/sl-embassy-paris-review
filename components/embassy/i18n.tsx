@@ -1,0 +1,149 @@
+"use client";
+
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { applyLangToDocument, isLang, saveLang } from "@/components/shared/languages";
+
+/**
+ * Keys used by the shared embassy components (header, hero, consular, invest, diaspora, footer).
+ * Every embassy's English file must define all of them; the embassy's own sections add further keys.
+ */
+export type CommonKey =
+  | "meta.title"
+  | "lang"
+  | "tr"
+  | "draft"
+  | "brand"
+  | "brand.city"
+  | "nav.label"
+  | "nav.about"
+  | "nav.consular"
+  | "nav.invest"
+  | "nav.diaspora"
+  | "nav.news"
+  | "nav.contact"
+  | "hero.eyebrow"
+  | "hero.title"
+  | "hero.lead"
+  | "hero.ctaConsular"
+  | "hero.ctaInvest"
+  | "hero.motto"
+  | "consular.kicker"
+  | "consular.title"
+  | "consular.intro"
+  | "consular.visa.title"
+  | "consular.visa.body"
+  | "consular.visa.link"
+  | "consular.passports.title"
+  | "consular.passports.body"
+  | "consular.passports.requirements"
+  | "consular.passports.fees"
+  | "consular.passports.time"
+  | "consular.emergency.title"
+  | "consular.emergency.body"
+  | "consular.emergency.tbc"
+  | "consular.legal.title"
+  | "consular.legal.body"
+  | "consular.legal.tbc"
+  | "consular.scam.title"
+  | "consular.scam.body"
+  | "invest.kicker"
+  | "invest.title"
+  | "invest.intro"
+  | "invest.stat1.value"
+  | "invest.stat1.label"
+  | "invest.stat2.label"
+  | "invest.stat3.label"
+  | "invest.invest.title"
+  | "invest.invest.body"
+  | "invest.visit.title"
+  | "invest.visit.body"
+  | "invest.talk.title"
+  | "invest.talk.body"
+  | "invest.talk.link"
+  | "diaspora.kicker"
+  | "diaspora.title"
+  | "diaspora.body"
+  | "diaspora.tbc"
+  | "form.name"
+  | "form.email"
+  | "form.phone"
+  | "form.city"
+  | "form.submit"
+  | "form.demoAlert"
+  | "footer.allMissions"
+  | "footer.immigration"
+  | "footer.by";
+
+/** Shape check for an embassy's English file: all common keys, plus any of its own. */
+export type EmbassyMessages = Record<CommonKey, string> & Record<string, string>;
+
+type LangContextValue = {
+  lang: string;
+  t: (key: string) => string;
+  setLang: (lang: string) => void;
+};
+
+const LangContext = createContext<LangContextValue>({ lang: "en", t: (k) => k, setLang: () => {} });
+
+/**
+ * Holds the page language for one embassy page. The first render is English (static HTML); the inline
+ * script in the layout has already set <html lang> to the visitor's language, applied right after hydration.
+ */
+export function LangProvider({
+  messages,
+  children,
+}: {
+  messages: Record<string, Record<string, string>>;
+  children: ReactNode;
+}) {
+  const [langState, setLangState] = useState<string | null>(null);
+  const lang = langState ?? "en";
+
+  useEffect(() => {
+    const initial = document.documentElement.lang;
+    setLangState(isLang(initial) && messages[initial] ? initial : "en");
+  }, [messages]);
+
+  useEffect(() => {
+    if (langState !== null) applyLangToDocument(langState, messages[langState]["meta.title"]);
+  }, [langState, messages]);
+
+  const setLang = useCallback(
+    (l: string) => {
+      if (l === lang || !isLang(l) || !messages[l]) return;
+      // Re-arm the fade-in so the new text animates on every switch.
+      const root = document.documentElement;
+      root.classList.remove("lang-anim");
+      void root.offsetWidth;
+      root.classList.add("lang-anim");
+      setLangState(l);
+      saveLang(l);
+    },
+    [lang, messages],
+  );
+
+  const t = useCallback((key: string) => messages[lang]?.[key] ?? messages.en[key] ?? key, [lang, messages]);
+  const value = useMemo(() => ({ lang, t, setLang }), [lang, t, setLang]);
+
+  return <LangContext.Provider value={value}>{children}</LangContext.Provider>;
+}
+
+/** Untyped access; embassy folders re-export typed versions of these. */
+export const useLangBase = () => useContext(LangContext);
+
+export function TBase({ k }: { k: string }) {
+  return <>{useLangBase().t(k)}</>;
+}
+
+export function TbcBase({ k }: { k: string }) {
+  return (
+    <span className="tbc">
+      <TBase k={k} />
+    </span>
+  );
+}
+
+/** Typed helpers for the shared components. */
+export const useLang = useLangBase as () => Omit<LangContextValue, "t"> & { t: (key: CommonKey) => string };
+export const T = TBase as (props: { k: CommonKey }) => ReactNode;
+export const Tbc = TbcBase as (props: { k: CommonKey }) => ReactNode;

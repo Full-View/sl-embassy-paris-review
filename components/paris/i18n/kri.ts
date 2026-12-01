@@ -1,0 +1,161 @@
+import type { Messages } from "./en";
+
+export const kri: Messages = {
+  "meta.title": "Embasi fɔ di Ripɔblik ɔf Siera Liɔn na Frans",
+  lang: "Langwej",
+  tr: "Dis na draft translashɔn; pɔsin we tɔk Krio fɔ chek am.",
+  draft: "DRAFT FƆ CHEK. Di Embasi fɔ kɔnfam ɔl di tin dem we gɛt yɛlo kɔlɔ bifo dis wɛbsayt go layv.",
+
+  brand: "Salone Embasi na Frans",
+  "brand.city": "Paris",
+  "nav.label": "Men",
+  "nav.about": "Bɔt Wi",
+  "nav.consular": "Kɔnsula",
+  "nav.invest": "Tred ɛn invɛstmɛnt",
+  "nav.diaspora": "Daspora",
+  "nav.photos": "Fɔto dem",
+  "nav.news": "Nyuz",
+  "nav.contact": "Kɔntakt",
+
+  "hero.eyebrow": "Ripɔblik ɔf Siera Liɔn",
+  "hero.title": "Embasi fɔ di Ripɔblik ɔf Siera Liɔn na Frans",
+  "hero.lead":
+    "Wi de sav Salone pipul dem we de na Frans, ɛn wi de bil tred, invɛstmɛnt ɛn padi biznɛs bitwin wi tu kɔntri dem.",
+  "hero.ctaConsular": "Kɔnsula savis dem",
+  "hero.ctaInvest": "Invɛst na Salone",
+  "hero.motto": "Unity · Freedom · Justice",
+  creditFirstLady: "Fɔto: Ɔfis fɔ di Fɔs Ledi",
+
+  "about.kicker": "Bɔt di Embasi",
+  "about.title": "Nyu mishɔn na Paris",
+  "about.intro":
+    "Di Salone Embasi na Paris bigin wok na 2025, afta In Ɛksɛlɛnsi Dɔktɔ Mohamed Kanja Sesay gi in lɛta ɔf krɛdɛns to di Ministri fɔ Fɔrin Afɛ na Frans. Na di fɔs Salone embasi we de na Frans fɔ lɔng lɔng tɛm.",
+  "about.featureCaption": "Wɛn dɛn gi di lɛta ɔf krɛdɛns na Paris.",
+  "about.featureTbc": "Kɔnfam di kapshɔn ɛn udat tek di fɔto",
+  "about.diplomacy.title": "Diplomasi",
+  "about.diplomacy.body": "Fɔ mek di pɔlitikal ɛn ikɔnɔmik padi biznɛs bitwin Salone ɛn Frans strɔng mɔ.",
+  "about.trade.title": "Tred ɛn invɛstmɛnt",
+  "about.trade.body": "Fɔ kɔnɛkt Frɛnch biznɛs ɛn invɛsta dem wit di chans dem we de na Salone.",
+  "about.citizens.title": "Sitizin ɛn daspora",
+  "about.citizens.body": "Kɔnsula ɛp fɔ Salone pipul dem we de liv na Frans, ɔ we de travul go de.",
+
+  "amb.portraitTbc": "Ɔfishal fɔto fɔ In Ɛksɛlɛnsi",
+  "amb.kicker": "Wɛlkɔm frɔm di Ambasada",
+  "amb.draftTbc": "Draft fɔ In Ɛksɛlɛnsi fɔ gri pan:",
+  "amb.quote":
+    "Wɛlkɔm na di Embasi fɔ di Ripɔblik ɔf Siera Liɔn na Frans. Wi domɔt opin fɔ Salone pipul dem we kɔl Frans dɛn os, fɔ wi Frɛnch padi dem we want fɔ visit wi kɔntri, ɛn fɔ biznɛs dem we rɛdi fɔ invɛst na yɔŋ kɔntri we gɛt big big plan. Wi de wet fɔ sav una.",
+  "amb.name": "In Ɛksɛlɛnsi Dɔktɔ Mohamed Kanja Sesay",
+  "amb.title": "Ambasada fɔ di Ripɔblik ɔf Siera Liɔn to Frans",
+  "amb.titleTbc": "(kɔnfam di ful taytul ɛn di ɔda akrɛditeshɔn dem)",
+
+  "consular.kicker": "Kɔnsula savis dem",
+  "consular.title": "Aw wi go ɛp yu",
+  "consular.intro":
+    "Duya kɔntakt di Embasi bifo yu kam. Wi stil de kɔnfam di fi, di dɔkyumɛnt ɛn di tɛm we i de tek we de dɔŋ ya; wi go put dɛn ɔp jisnɔ.",
+  "consular.visa.title": "Viza fɔ go Salone",
+  "consular.visa.body":
+    "Yu de aplay fɔ viza ɔnlayn tru di Siera Liɔn Imigreshɔn Dipatmɛnt. Dɛn go gi yu aplikeshɔn ID wɛn dɛn dɔn aprub yu pemɛnt ɛn yu aplikeshɔn.",
+  "consular.visa.link": "Aplay na slid.gov.sl",
+  "consular.passports.title": "Paspɔt dem",
+  "consular.passports.body": "Nyu paspɔt, rinyu ɛn chenj paspɔt fɔ Salone sitizin dem we de liv na Frans.",
+  "consular.passports.requirements": "Wetin yu nid",
+  "consular.passports.fees": "Fi ɛn aw fɔ pe",
+  "consular.passports.time": "Ɔmɔs tɛm i de tek",
+  "consular.emergency.title": "Ɛmɛjɛnsi travul dɔkyumɛnt",
+  "consular.emergency.body":
+    "Fɔ sitizin dem we dɛn paspɔt lɔs, we dɛn tif, ɔ we dɔn ɛkspayt, ɛn we nid fɔ travul go bak na os.",
+  "consular.emergency.tbc": "Kɔnfam di savis, wetin yu nid ɛn di fi",
+  "consular.legal.title": "Lɛgalayzeshɔn ɛn sɛtifiket dem",
+  "consular.legal.body": "Lɛgalayzeshɔn fɔ dɔkyumɛnt, ɛn lɛta ɛn sɛtifiket dem fɔ sitizin dem.",
+  "consular.legal.tbc": "Kɔnfam us dɔkyumɛnt dem di Embasi de wok pan",
+  "consular.scam.title": "Tek tɛm wit wayo pipul dem.",
+  "consular.scam.body":
+    "Di Siera Liɔn Imigreshɔn Dipatmɛnt dɔn wɔn pipul bɔt fek viza wɛbsayt dem. Aplay na slid.gov.sl nɔmɔ. Di Embasi staf dem nɔ go ɛva aks yu fɔ pe mɔni na pɔsin in prayvet akawnt.",
+
+  "invest.kicker": "Tred, invɛstmɛnt ɛn turizim",
+  "invest.title": "Kam si Salone",
+  "invest.intro":
+    "Yɔŋ kɔntri we jɛntri wit minaral, gud gud land, si ɛn rɛnfɔrɛst, ɛn we rɛdi fɔ wok wit Frans.",
+  "invest.stat1.value": "Nɔmba 1",
+  "invest.stat1.label": "Salone na di kɔntri we de sɛl di mɔs taytaniɔm ɔ to Frans",
+  "invest.stat2.label": "pan di pipul dem nɔ rich 35 ia yet",
+  "invest.stat3.label":
+    "Gola-Tiwai, usay pigmi ipo ɛn chimpanzi dem de liv, na Wɔl Ɛritij ples",
+  "invest.invest.title": "Invɛst",
+  "invest.invest.body":
+    "Mayning, fam wok, ɛnaji, fishin, turizim ɛn dijital savis dem. Di Siera Liɔn Invɛstmɛnt ɛn Ɛkspɔt Prɔmoshɔn Ejɛnsi (SLIEPA) na di ɔfishal fɔs ples fɔ invɛsta dem fɔ go.",
+  "invest.visit.title": "Visit",
+  "invest.visit.body":
+    "Wayt san bich dem nia Freetown, rɛnfɔrɛst pak dem, ayland dem na riva, ɛn wam Salone wɛlkɔm.",
+  "invest.talk.title": "Tɔk to di Embasi",
+  "invest.talk.body":
+    "Frɛnch kɔmpini dem we de luk fɔ wok na Salone kin kɔntakt di Embasi fɔ intrɔdakshɔn ɛn advays.",
+  "invest.talk.link": "Kɔntakt wi",
+
+  "diaspora.kicker": "Daspora",
+  "diaspora.title": "Salone pipul dem na Frans, rɛjista wit wi",
+  "diaspora.body":
+    "Wɛn yu rɛjista, i de ɛp di Embasi fɔ gi yu nyuz ɛn tɛl yu bɔt ivɛnt dem, ɛn fɔ ɛp yu if ɛmɛjɛnsi kam.",
+  "diaspora.tbc":
+    "Bifo wi lɔnch: kɔnɛkt dis fɔm to di Embasi in imel ɔ to sef fɔm savis, ɛn ad prayvesi nɔtis we fala di GDPR.",
+  "form.name": "Ful nem",
+  "form.email": "Imel",
+  "form.phone": "Fon",
+  "form.city": "Siti na Frans",
+  "form.submit": "Rɛjista",
+  "form.demoAlert": "Dis na dɛmo fɔm. Wi go ɔn am wɛn wi lɔnch.",
+
+  "photos.kicker": "Fɔto dem",
+  "photos.title": "Di Embasi de wok",
+  "photos.tbc": "Di Embasi fɔ kɔnfam di kapshɔn, nem ɛn fɔto krɛdit dem bifo wi lɔnch.",
+  "photos.official": "Ɔfishal ɛngejmɛnt dem",
+  "photos.community": "Wit wi kɔmyuniti",
+  "photo.official01": "Ɔfishal visit na Paris.",
+  "photo.official02": "Tɔk wit Frɛnch patna dem.",
+  "photo.official03": "Ɔfishal risɛpshɔn na Paris.",
+  "photo.official04": "Wɛn dɛn de kɔmɔt na ɔfishal visit na Paris.",
+  "photo.official05": "Wɛlkɔm fɔ gɛst dem na di Embasi.",
+  "photo.official06": "Mitin na di Embasi.",
+  "photo.official07": "Dɛligeshɔn na di Embasi.",
+  "photo.official08": "Mitin na Paris.",
+  "photo.official09": "Risɛpshɔn we di Laybiria Embasi na Paris mek.",
+  "photo.official10": "Wit patna dem na di Laybiria Embasi.",
+  "photo.official11": "Bitwin mitin dem na Paris.",
+  "photo.official12": "Salone ivɛnt na Paris.",
+  "photo.community01": "Sɛlibreshɔn wit di Salone kɔmyuniti.",
+  "photo.community02": "Wɛn dɛn de rich na kɔmyuniti sɛlibreshɔn.",
+  "photo.community03": "Wi de sɛlibret togɛda na Frans.",
+
+  "news.kicker": "Nyuz",
+  "news.title": "Frɔm di Embasi",
+  "news.item1.title": "Salone opin in Embasi na Paris",
+  "news.item1.body":
+    "Ambasada Dɔktɔ Mohamed Kanja Sesay gi in lɛta ɔf krɛdɛns to di Ministri fɔ Fɔrin Afɛ na Frans, ɛn di Embasi bigin wok.",
+  "news.item2.date": "Nɔvɛmba 2026",
+  "news.item2.title": "Di Embasi lɔnch in wɛbsayt ɛn sɔshal midia",
+  "news.item2.body": "Fala di Embasi ɔnlayn fɔ kɔnsula nyuz, ivɛnt ɛn chans dem.",
+  "news.item3.dateTbc": "Dey",
+  "news.item3.titleTbc": "Nɛks nyuz",
+  "news.item3.body": "Ad wan visit, ivɛnt ɔ anawnsmɛnt we jɔs apin, we di Embasi dɔn aprub.",
+
+  "contact.kicker": "Kɔntakt",
+  "contact.title": "Kam si wi ɔ rayt to wi",
+  "contact.address": "Adrɛs",
+  "contact.maps": "Opin am na map",
+  "contact.email": "Imel",
+  "contact.emailTbc": "Ad di jɛnɛral ɛn kɔnsula imel dem",
+  "contact.phone": "Tɛlifon",
+  "contact.phoneTbc": "Di Embasi in men fon nɔmba",
+  "contact.hours": "Tɛm we wi opin",
+  "contact.hoursTbc": "Ɔfis ɛn kɔnsula awa dem",
+  "contact.head": "Ed ɔf Chansri",
+  "contact.headName": "Mista Samuel Alie Kargbo",
+  "contact.headRole": "Minista Kawnsilɔ",
+  "contact.follow.title": "Fala di Embasi",
+  "contact.follow.body":
+    "Ɔfishal akawnt dem nɔmɔ. Di link dem go wok wan bay wan wɛn dɛn dɔn chek ɛni akawnt.",
+
+  "footer.allMissions": "Ɔl di Salone mishɔn dem",
+  "footer.immigration": "Imigreshɔn",
+  "footer.by": "Salone Embasi, Paris. Alluvium mek dis wɛbsayt.",
+};

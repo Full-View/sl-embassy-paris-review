@@ -1,0 +1,55 @@
+# Sierra Leone Missions Abroad (draft for review)
+
+Next.js (App Router, TypeScript), exported as a static site. Package manager: [Bun](https://bun.sh).
+
+| Route       | Page                                                                      |
+| ----------- | ------------------------------------------------------------------------- |
+| `/`         | Missions Abroad: interactive globe and list of all missions, 11 languages |
+| `/paris`    | Embassy of Sierra Leone in France, 11 languages                           |
+| `/brussels` | Embassy of Sierra Leone in Brussels and Mission to the EU, 11 languages   |
+
+All pages share one language menu and one saved choice (`localStorage` key `slm-lang`), so a language picked on
+one page carries over to the others. Arabic and Persian switch the layout to right-to-left.
+
+```sh
+bun install       # install dependencies
+bun dev           # local dev server at http://localhost:3000
+bun run build     # static export to ./out
+bun start         # serve ./out locally
+```
+
+Netlify builds with `bun install && bun run build` and publishes `out/` (see `netlify.toml`).
+
+## Layout
+
+The homepage and the embassy pages have separate root layouts and stylesheets (route groups), because the two
+designs share class names.
+
+- `app/(missions)/`: homepage layout, `missions.css`
+- `components/missions/`: `MissionsApp` (page), `Globe` (d3-geo SVG globe), `MissionList`, `data.ts` (types and helpers)
+- `data/missions.json`: missions, homepage translations, leaders. Edit this to add a mission or mark one live
+  (`"live": 1` plus a `url`; use a path like `/paris` for pages in this app, or a full `https://` URL for other sites)
+- `data/geo.json`: simplified world land, borders and the Sierra Leone outline used by the globe
+- `components/shared/`: language list, the inline startup script every layout uses, and the shared `LanguageMenu`
+- `app/(embassy)/`: layout and `embassy.css` for all embassy pages; one folder per embassy (`paris/`, `brussels/`)
+- `components/embassy/`: sections every embassy uses (header, hero, consular, invest, diaspora form, footer, motion)
+  and the language runtime (`i18n.tsx`, which lists the keys those sections need)
+- `components/paris/`, `components/brussels/`: each embassy's own sections, plus `i18n/` with its text, one file per
+  language. `en.ts` is the source of truth; the build fails if another language misses a key or if `en.ts` misses a
+  key the shared sections need
+
+### Adding another embassy
+
+Copy `components/brussels/` to a new folder, rewrite its `i18n/` text, add `app/(embassy)/<city>/page.tsx` choosing
+which sections to show, and set that mission's `url` to `/<city>` in `data/missions.json`.
+
+## Before going live
+
+- Missions page: remove the draft bar, have the mission list confirmed by the Ministry of Foreign Affairs, add official
+  portraits (`leaders[].img` in `data/missions.json`) and get native-speaker review for the draft translations
+- Embassy pages: have native speakers review the draft translations (all languages except English and French), then
+  set each file's `tr` value to "" to hide the draft-translation banner
+- Embassy pages: remove `<DraftBar />` and turn every `Tbc` into plain text; connect
+  `components/embassy/RegisterForm.tsx` to a real inbox or form service and add a GDPR notice
+- Brussels: confirm the main email inbox and add the list of honorary consuls
+- Remove the noindex `robots` entries in both layouts and update `public/robots.txt`
