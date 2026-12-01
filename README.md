@@ -6,7 +6,12 @@ Next.js (App Router, TypeScript), exported as a static site. Package manager: [B
 | ----------- | ------------------------------------------------------------------------- |
 | `/`         | Missions Abroad: interactive globe and list of all missions, 11 languages |
 | `/paris`    | Embassy of Sierra Leone in France, 11 languages                           |
+| `/paris/contact` | Paris contact page: address, phone, email, hours, message form       |
 | `/brussels` | Embassy of Sierra Leone in Brussels and Mission to the EU, 11 languages   |
+| `/brussels/contact` | Brussels contact page                                             |
+
+Icons come from [Lucide](https://lucide.dev) (`lucide-react`); social network marks are in
+`components/shared/BrandIcons.tsx`. Please use icons rather than emoji in new content.
 
 All pages share one language menu and one saved choice (`localStorage` key `slm-lang`), so a language picked on
 one page carries over to the others. Arabic and Persian switch the layout to right-to-left.
@@ -34,6 +39,9 @@ designs share class names.
 - `app/(embassy)/`: layout and `embassy.css` for all embassy pages; one folder per embassy (`paris/`, `brussels/`)
 - `components/embassy/`: sections every embassy uses (header, hero, consular, invest, diaspora form, footer, motion)
   and the language runtime (`i18n.tsx`, which lists the keys those sections need)
+- Contact pages: `components/embassy/ContactPage.tsx` is the shared layout; each embassy's details (address, phone,
+  emails, hours, people, social accounts) are set in `app/(embassy)/<city>/contact/page.tsx`. Shared contact-page text
+  for all 11 languages is in `components/embassy/contactMessages.ts`
 - `components/paris/`, `components/brussels/`: each embassy's own sections, plus `i18n/` with its text, one file per
   language. `en.ts` is the source of truth; the build fails if another language misses a key or if `en.ts` misses a
   key the shared sections need
@@ -50,6 +58,7 @@ which sections to show, and set that mission's `url` to `/<city>` in `data/missi
 - Embassy pages: have native speakers review the draft translations (all languages except English and French), then
   set each file's `tr` value to "" to hide the draft-translation banner
 - Embassy pages: remove `<DraftBar />` and turn every `Tbc` into plain text; connect
-  `components/embassy/RegisterForm.tsx` to a real inbox or form service and add a GDPR notice
+  `components/embassy/RegisterForm.tsx` and `components/embassy/ContactForm.tsx` to a real inbox or form service and
+  add a GDPR notice; replace the `#` social links on the contact pages with the verified accounts
 - Brussels: confirm the main email inbox and add the list of honorary consuls
 - Remove the noindex `robots` entries in both layouts and update `public/robots.txt`

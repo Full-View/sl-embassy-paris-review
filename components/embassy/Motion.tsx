@@ -11,6 +11,8 @@ const REVEAL_SELECTOR = [
   ".card",
   ".acc",
   ".acc-count",
+  ".cp-card:not(.cp-quick-card)",
+  ".cta",
   ".stat",
   ".gh",
   ".gallery figure",

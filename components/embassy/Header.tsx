@@ -4,7 +4,7 @@ import { LanguageMenu } from "@/components/shared/LanguageMenu";
 import { Flag } from "./Flag";
 import { TBase, useLang } from "./i18n";
 
-/** Page sections that can appear in the nav; the label key is `nav.<id>` and the anchor is `#<id>`. */
+/** Page sections that can appear in the nav; the label key is `nav.<id>`. */
 export type NavSection = "about" | "consular" | "invest" | "diaspora" | "photos" | "news" | "contact";
 
 export function DraftBar() {
@@ -21,13 +21,25 @@ export function DraftBar() {
   );
 }
 
-export function Header({ sections }: { sections: NavSection[] }) {
+/**
+ * Site header. `base` is the embassy's home path (e.g. "/paris"): sections link to `<base>#<id>`, so they work
+ * from the contact page too, and "contact" links to the separate `<base>/contact` page.
+ */
+export function Header({
+  base,
+  sections,
+  current,
+}: {
+  base: string;
+  sections: NavSection[];
+  current?: NavSection;
+}) {
   const { lang, t, setLang } = useLang();
   return (
     <header className="top">
       <Flag />
       <div className="bar">
-        <a className="brand" href="#top">
+        <a className="brand" href={`${base}#top`}>
           <span className="emblem" aria-hidden="true" />
           <span>
             <b>{t("brand")}</b>
@@ -36,7 +48,11 @@ export function Header({ sections }: { sections: NavSection[] }) {
         </a>
         <nav className="links" aria-label={t("nav.label")}>
           {sections.map((id) => (
-            <a key={id} href={`#${id}`}>
+            <a
+              key={id}
+              href={id === "contact" ? `${base}/contact` : `${base}#${id}`}
+              aria-current={current === id ? "page" : undefined}
+            >
               <TBase k={`nav.${id}`} />
             </a>
           ))}

@@ -18,8 +18,12 @@ export type { MessageKey } from "./en";
 
 const MESSAGES: Record<string, Messages> = { en, fr, ar, zh, ru, es, de, ko, fa, tr, kri };
 
-export function ParisLangProvider({ children }: { children: ReactNode }) {
-  return <LangProvider messages={MESSAGES}>{children}</LangProvider>;
+export function ParisLangProvider({ children, titleKey }: { children: ReactNode; titleKey?: string }) {
+  return (
+    <LangProvider messages={MESSAGES} titleKey={titleKey}>
+      {children}
+    </LangProvider>
+  );
 }
 
 // Typed versions for the Paris-only sections: a misspelt key is a type error.

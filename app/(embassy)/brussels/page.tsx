@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { Accreditations } from "@/components/brussels/Accreditations";
 import { Ambassador } from "@/components/brussels/Ambassador";
-import { Contact } from "@/components/brussels/Contact";
 import { BrusselsLangProvider } from "@/components/brussels/i18n";
 import { News } from "@/components/brussels/News";
 import { Consular } from "@/components/embassy/Consular";
+import { ContactCta } from "@/components/embassy/ContactCta";
 import { Diaspora } from "@/components/embassy/Diaspora";
 import { Footer } from "@/components/embassy/Footer";
 import { DraftBar, Header } from "@/components/embassy/Header";
+import { BRUSSELS_NAV } from "@/components/brussels/nav";
 import { Hero } from "@/components/embassy/Hero";
 import { Invest } from "@/components/embassy/Invest";
 import { Motion } from "@/components/embassy/Motion";
@@ -23,16 +24,16 @@ export default function BrusselsPage() {
   return (
     <BrusselsLangProvider>
       <DraftBar />
-      <Header sections={["about", "consular", "invest", "diaspora", "news", "contact"]} />
+      <Header base="/brussels" sections={BRUSSELS_NAV} />
       <main id="top">
         <Hero variant="brussels" />
         <Accreditations />
         <Ambassador />
         <Consular notice="consular.notice" />
-        <Invest />
+        <Invest contactHref="/brussels/contact" />
         <Diaspora />
         <News />
-        <Contact />
+        <ContactCta href="/brussels/contact" />
       </main>
       <Footer address="Avenue de Tervueren 410, 1150 Brussels" />
       <Motion />

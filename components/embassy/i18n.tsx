@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { applyLangToDocument, isLang, saveLang } from "@/components/shared/languages";
+import { CONTACT_MESSAGES, type ContactPageKey } from "./contactMessages";
 
 /**
  * Keys used by the shared embassy components (header, hero, consular, invest, diaspora, footer).
@@ -90,12 +91,23 @@ const LangContext = createContext<LangContextValue>({ lang: "en", t: (k) => k, s
  * script in the layout has already set <html lang> to the visitor's language, applied right after hydration.
  */
 export function LangProvider({
-  messages,
+  messages: embassyMessages,
+  titleKey,
   children,
 }: {
   messages: Record<string, Record<string, string>>;
+  /** Optional key shown before the embassy name in the browser tab, e.g. "nav.contact" -> "Contact · Embassy…". */
+  titleKey?: string;
   children: ReactNode;
 }) {
+  // Shared contact-page text first, so an embassy can override any of it.
+  const messages = useMemo(
+    () =>
+      Object.fromEntries(
+        Object.entries(embassyMessages).map(([l, m]) => [l, { ...CONTACT_MESSAGES[l], ...m }]),
+      ) as Record<string, Record<string, string>>,
+    [embassyMessages],
+  );
   const [langState, setLangState] = useState<string | null>(null);
   const lang = langState ?? "en";
 
@@ -105,8 +117,11 @@ export function LangProvider({
   }, [messages]);
 
   useEffect(() => {
-    if (langState !== null) applyLangToDocument(langState, messages[langState]["meta.title"]);
-  }, [langState, messages]);
+    if (langState === null) return;
+    const m = messages[langState];
+    const title = titleKey ? `${m[titleKey] ?? messages.en[titleKey]} · ${m["meta.title"]}` : m["meta.title"];
+    applyLangToDocument(langState, title);
+  }, [langState, messages, titleKey]);
 
   const setLang = useCallback(
     (l: string) => {
@@ -143,7 +158,10 @@ export function TbcBase({ k }: { k: string }) {
   );
 }
 
+/** Keys every embassy page can use: the common ones plus the shared contact-page text. */
+export type SharedKey = CommonKey | ContactPageKey;
+
 /** Typed helpers for the shared components. */
-export const useLang = useLangBase as () => Omit<LangContextValue, "t"> & { t: (key: CommonKey) => string };
-export const T = TBase as (props: { k: CommonKey }) => ReactNode;
-export const Tbc = TbcBase as (props: { k: CommonKey }) => ReactNode;
+export const useLang = useLangBase as () => Omit<LangContextValue, "t"> & { t: (key: SharedKey) => string };
+export const T = TBase as (props: { k: SharedKey }) => ReactNode;
+export const Tbc = TbcBase as (props: { k: SharedKey }) => ReactNode;

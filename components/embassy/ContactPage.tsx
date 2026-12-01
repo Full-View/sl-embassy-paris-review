@@ -1,0 +1,250 @@
+"use client";
+
+import {
+  ChevronRight,
+  Clock,
+  ExternalLink,
+  Mail,
+  MapPin,
+  Navigation,
+  Phone,
+  ShieldAlert,
+  UserRound,
+  type LucideIcon,
+} from "lucide-react";
+import type { ReactNode } from "react";
+import { SOCIAL_LABELS, SocialIcon, type SocialId } from "@/components/shared/BrandIcons";
+import { ContactForm } from "./ContactForm";
+import { T, TBase, TbcBase } from "./i18n";
+
+/** Everything that differs between embassies' contact pages. Keys refer to the embassy's own i18n files. */
+export type ContactConfig = {
+  /** Embassy home path, e.g. "/paris". */
+  base: string;
+  /** Postal address lines, shown as written locally. */
+  addressLines: string[];
+  phone?: { display: string; tel: string };
+  /** Shown highlighted instead of a number while the phone line is unconfirmed. */
+  phoneTbcKey?: string;
+  emails: { address: string; labelKey?: string; tbcKey?: string }[];
+  hoursLabelKey: string;
+  hoursKey?: string;
+  hoursTbcKey?: string;
+  people?: { labelKey: string; nameKey: string; roleKey?: string }[];
+  socials: SocialId[];
+  noteKey?: string;
+  noteTbcKey?: string;
+};
+
+const ICON = { size: 22, strokeWidth: 1.8, "aria-hidden": true } as const;
+
+function QuickCard({ Icon, title, children }: { Icon: LucideIcon; title: ReactNode; children: ReactNode }) {
+  return (
+    <div className="cp-card cp-quick-card">
+      <span className="cp-ico">
+        <Icon {...ICON} />
+      </span>
+      <h3>{title}</h3>
+      <div className="cp-quick-body">{children}</div>
+    </div>
+  );
+}
+
+export function ContactPage({ config: c }: { config: ContactConfig }) {
+  const address = c.addressLines.join(", ");
+  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`;
+  const primaryEmail = c.emails[0];
+
+  return (
+    <>
+      <div className="page-hero">
+        <div className="in">
+          <nav className="crumbs" aria-label="Breadcrumb">
+            <a href={c.base}>
+              <T k="contactPage.home" />
+            </a>
+            <ChevronRight size={14} aria-hidden="true" className="flip-rtl" />
+            <span aria-current="page">
+              <T k="nav.contact" />
+            </span>
+          </nav>
+          <h1>
+            <TBase k="contact.title" />
+          </h1>
+          <p className="lead">
+            <T k="contactPage.lead" />
+          </p>
+        </div>
+      </div>
+
+      <section className="cp-quick" aria-label="Contact details">
+        <div className="wrap cp-quick-grid">
+          <QuickCard Icon={MapPin} title={<T k="contactPage.visit" />}>
+            <p dir="ltr" className="cp-addr">
+              {c.addressLines.map((line, i) => (
+                <span key={i}>
+                  {line}
+                  <br />
+                </span>
+              ))}
+            </p>
+            <a className="cp-link" href={directionsUrl} target="_blank" rel="noopener">
+              <Navigation size={16} aria-hidden="true" />
+              <T k="contactPage.directions" />
+            </a>
+          </QuickCard>
+
+          <QuickCard Icon={Phone} title={<T k="contactPage.call" />}>
+            {c.phone ? (
+              <a className="cp-big" href={`tel:${c.phone.tel}`} dir="ltr">
+                {c.phone.display}
+              </a>
+            ) : (
+              c.phoneTbcKey && <TbcBase k={c.phoneTbcKey} />
+            )}
+          </QuickCard>
+
+          <QuickCard Icon={Mail} title={<T k="contactPage.write" />}>
+            <a className="cp-email" href={`mailto:${primaryEmail.address}`} dir="ltr">
+              {primaryEmail.address}
+            </a>
+            {primaryEmail.tbcKey && (
+              <p className="cp-small">
+                <TbcBase k={primaryEmail.tbcKey} />
+              </p>
+            )}
+          </QuickCard>
+
+          <QuickCard Icon={Clock} title={<TBase k={c.hoursLabelKey} />}>
+            {c.hoursKey ? (
+              <p>
+                <TBase k={c.hoursKey} />
+              </p>
+            ) : (
+              c.hoursTbcKey && <TbcBase k={c.hoursTbcKey} />
+            )}
+          </QuickCard>
+        </div>
+      </section>
+
+      <section className="cp-main">
+        <div className="wrap cp-main-grid">
+          <div className="cp-card cp-form-card">
+            <h2>
+              <T k="contactPage.form.title" />
+            </h2>
+            <p className="cp-intro">
+              <T k="contactPage.form.intro" />
+            </p>
+            <ContactForm />
+          </div>
+
+          <aside className="cp-side">
+            <div className="cp-card cp-map-card">
+              <a className="cp-map" href={mapsUrl} target="_blank" rel="noopener" aria-label={address}>
+                <span className="cp-pin" aria-hidden="true">
+                  <MapPin size={26} strokeWidth={2} />
+                </span>
+              </a>
+              <div className="cp-map-body">
+                <h3>
+                  <T k="contactPage.location" />
+                </h3>
+                <p dir="ltr" className="cp-addr">
+                  {address}
+                </p>
+                <div className="cp-actions">
+                  <a className="cp-btn" href={directionsUrl} target="_blank" rel="noopener">
+                    <Navigation size={16} aria-hidden="true" />
+                    <T k="contactPage.directions" />
+                  </a>
+                  <a className="cp-btn ghost" href={mapsUrl} target="_blank" rel="noopener">
+                    <ExternalLink size={16} aria-hidden="true" />
+                    <TBase k="contact.maps" />
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {(c.emails.length > 1 || c.people?.length) && (
+              <div className="cp-card">
+                <ul className="cp-people">
+                  {c.people?.map((p) => (
+                    <li key={p.nameKey}>
+                      <span className="cp-ico sm">
+                        <UserRound size={18} strokeWidth={1.8} aria-hidden="true" />
+                      </span>
+                      <span>
+                        <small>
+                          <TBase k={p.labelKey} />
+                        </small>
+                        <b>
+                          <TBase k={p.nameKey} />
+                        </b>
+                        {p.roleKey && (
+                          <span className="cp-role">
+                            <TBase k={p.roleKey} />
+                          </span>
+                        )}
+                      </span>
+                    </li>
+                  ))}
+                  {c.emails.slice(1).map((e) => (
+                    <li key={e.address}>
+                      <span className="cp-ico sm">
+                        <Mail size={18} strokeWidth={1.8} aria-hidden="true" />
+                      </span>
+                      <span>
+                        {e.labelKey && (
+                          <small>
+                            <TBase k={e.labelKey} />
+                          </small>
+                        )}
+                        <a className="cp-email" href={`mailto:${e.address}`} dir="ltr">
+                          {e.address}
+                        </a>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <div className="cp-card">
+              <h3>
+                <TBase k="contact.follow.title" />
+              </h3>
+              <p className="cp-small">
+                <TBase k="contact.follow.body" />
+              </p>
+              <div className="cp-social">
+                {c.socials.map((id) => (
+                  <a key={id} href="#" className="tbc" aria-label={SOCIAL_LABELS[id]}>
+                    <SocialIcon id={id} />
+                    <span>{SOCIAL_LABELS[id]}</span>
+                  </a>
+                ))}
+              </div>
+              {c.noteKey && (
+                <p className="cp-small cp-honorary">
+                  <TBase k={c.noteKey} /> {c.noteTbcKey && <TbcBase k={c.noteTbcKey} />}
+                </p>
+              )}
+            </div>
+          </aside>
+        </div>
+
+        <div className="wrap">
+          <div className="notice warn">
+            <ShieldAlert className="notice-ico" size={20} strokeWidth={2} aria-hidden="true" />
+            <strong>
+              <T k="consular.scam.title" />
+            </strong>{" "}
+            <T k="consular.scam.body" />
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

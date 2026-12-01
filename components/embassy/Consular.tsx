@@ -1,4 +1,7 @@
+import { BookUser, FileText, Info, Plane, ShieldAlert, Stamp } from "lucide-react";
 import { T, TBase, Tbc } from "./i18n";
+
+const ICON = { size: 22, strokeWidth: 1.8, "aria-hidden": true } as const;
 
 /**
  * Consular services. `notice` optionally adds an information box above the scam warning,
@@ -20,7 +23,9 @@ export function Consular({ notice }: { notice?: string }) {
 
         <div className="grid g2">
           <div className="card">
-            <div className="ico">✈️</div>
+            <div className="ico">
+              <Plane {...ICON} />
+            </div>
             <h3>
               <T k="consular.visa.title" />
             </h3>
@@ -35,7 +40,9 @@ export function Consular({ notice }: { notice?: string }) {
           </div>
 
           <div className="card green">
-            <div className="ico">📘</div>
+            <div className="ico">
+              <BookUser {...ICON} />
+            </div>
             <h3>
               <T k="consular.passports.title" />
             </h3>
@@ -56,7 +63,9 @@ export function Consular({ notice }: { notice?: string }) {
           </div>
 
           <div className="card">
-            <div className="ico">📄</div>
+            <div className="ico">
+              <FileText {...ICON} />
+            </div>
             <h3>
               <T k="consular.emergency.title" />
             </h3>
@@ -69,7 +78,9 @@ export function Consular({ notice }: { notice?: string }) {
           </div>
 
           <div className="card green">
-            <div className="ico">✍️</div>
+            <div className="ico">
+              <Stamp {...ICON} />
+            </div>
             <h3>
               <T k="consular.legal.title" />
             </h3>
@@ -84,6 +95,7 @@ export function Consular({ notice }: { notice?: string }) {
 
         {notice && (
           <div className="notice">
+            <Info className="notice-ico" size={20} strokeWidth={2} aria-hidden="true" />
             <strong>
               <TBase k={`${notice}.title`} />
             </strong>{" "}
@@ -91,6 +103,7 @@ export function Consular({ notice }: { notice?: string }) {
           </div>
         )}
         <div className="notice warn">
+          <ShieldAlert className="notice-ico" size={20} strokeWidth={2} aria-hidden="true" />
           <strong>
             <T k="consular.scam.title" />
           </strong>{" "}

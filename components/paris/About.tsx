@@ -1,11 +1,12 @@
 "use client";
 
+import { Handshake, TrendingUp, Users, type LucideIcon } from "lucide-react";
 import { T, Tbc, useLang, type MessageKey } from "./i18n";
 
-const pillars: { icon: string; green: boolean; k: "diplomacy" | "trade" | "citizens" }[] = [
-  { icon: "🤝", green: false, k: "diplomacy" },
-  { icon: "📈", green: true, k: "trade" },
-  { icon: "🛂", green: false, k: "citizens" },
+const pillars: { Icon: LucideIcon; green: boolean; k: "diplomacy" | "trade" | "citizens" }[] = [
+  { Icon: Handshake, green: false, k: "diplomacy" },
+  { Icon: TrendingUp, green: true, k: "trade" },
+  { Icon: Users, green: false, k: "citizens" },
 ];
 
 export function About() {
@@ -33,7 +34,9 @@ export function About() {
         <div className="grid g3">
           {pillars.map((p) => (
             <div key={p.k} className={p.green ? "card green" : "card"}>
-              <div className="ico">{p.icon}</div>
+              <div className="ico">
+                <p.Icon size={22} strokeWidth={1.8} aria-hidden="true" />
+              </div>
               <h3>
                 <T k={`about.${p.k}.title` as MessageKey} />
               </h3>

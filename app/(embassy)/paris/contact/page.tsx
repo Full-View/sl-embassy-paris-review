@@ -1,0 +1,38 @@
+import type { Metadata } from "next";
+import { ContactPage, type ContactConfig } from "@/components/embassy/ContactPage";
+import { Footer } from "@/components/embassy/Footer";
+import { DraftBar, Header } from "@/components/embassy/Header";
+import { Motion } from "@/components/embassy/Motion";
+import { ParisLangProvider } from "@/components/paris/i18n";
+import { PARIS_NAV } from "@/components/paris/nav";
+
+export const metadata: Metadata = {
+  // Replaced in the browser with the title in the visitor's language.
+  title: "Contact · Embassy of the Republic of Sierra Leone in France",
+  description: "Address, telephone, email and opening hours of the Embassy of Sierra Leone in Paris.",
+};
+
+const config: ContactConfig = {
+  base: "/paris",
+  addressLines: ["7 ter rue Léonard de Vinci", "75116 Paris, France"],
+  phoneTbcKey: "contact.phoneTbc",
+  emails: [{ address: "head.chancery@fr.slembassy.gov.sl", tbcKey: "contact.emailTbc" }],
+  hoursLabelKey: "contact.hours",
+  hoursTbcKey: "contact.hoursTbc",
+  people: [{ labelKey: "contact.head", nameKey: "contact.headName", roleKey: "contact.headRole" }],
+  socials: ["facebook", "x", "instagram", "linkedin", "whatsapp", "youtube"],
+};
+
+export default function ParisContactPage() {
+  return (
+    <ParisLangProvider titleKey="nav.contact">
+      <DraftBar />
+      <Header base="/paris" sections={PARIS_NAV} current="contact" />
+      <main id="top">
+        <ContactPage config={config} />
+      </main>
+      <Footer address="7 ter rue Léonard de Vinci, 75116 Paris" />
+      <Motion />
+    </ParisLangProvider>
+  );
+}

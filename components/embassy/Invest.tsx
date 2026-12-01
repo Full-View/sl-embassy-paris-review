@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import { T, type CommonKey } from "./i18n";
 
 const stats: { value: CommonKey | string; label: CommonKey }[] = [
@@ -12,7 +13,8 @@ const cards: { k: "invest" | "visit" | "talk"; green: boolean }[] = [
   { k: "talk", green: false },
 ];
 
-export function Invest() {
+/** `contactHref` is where "Get in touch" leads (the embassy's contact page). */
+export function Invest({ contactHref }: { contactHref: string }) {
   return (
     <section className="alt" id="invest">
       <div className="wrap">
@@ -55,8 +57,9 @@ export function Invest() {
               )}
               {c.k === "talk" && (
                 <p>
-                  <a href="#contact">
+                  <a href={contactHref} className="arrow-link">
                     <T k="invest.talk.link" />
+                    <ArrowRight size={16} strokeWidth={2} aria-hidden="true" className="flip-rtl" />
                   </a>
                 </p>
               )}
