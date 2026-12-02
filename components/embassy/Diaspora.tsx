@@ -1,7 +1,9 @@
 import { T, Tbc } from "./i18n";
+import type { EmbassyId } from "./netlifyForm";
 import { RegisterForm } from "./RegisterForm";
 
-export function Diaspora() {
+/** `embassy` is recorded with each registration so it reaches the right embassy. */
+export function Diaspora({ embassy }: { embassy: EmbassyId }) {
   return (
     <section id="diaspora">
       <div className="wrap contact">
@@ -19,7 +21,7 @@ export function Diaspora() {
             <Tbc k="diaspora.tbc" />
           </p>
         </div>
-        <RegisterForm />
+        <RegisterForm embassy={embassy} />
       </div>
     </section>
   );

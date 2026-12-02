@@ -1,13 +1,13 @@
 "use client";
 
 import { Send } from "lucide-react";
-import { useNetlifyForm } from "./netlifyForm";
+import { useNetlifyForm, type EmbassyId } from "./netlifyForm";
 import { T, Tbc, useLang } from "./i18n";
 
 // Submissions go to Netlify Forms as "contact" (see public/__forms.html). Before launch: add a GDPR notice.
-export function ContactForm() {
+export function ContactForm({ embassy }: { embassy: EmbassyId }) {
   const { t } = useLang();
-  const { status, onSubmit } = useNetlifyForm("contact");
+  const { status, onSubmit } = useNetlifyForm("contact", embassy);
 
   return (
     <form className="cp-form" onSubmit={onSubmit}>

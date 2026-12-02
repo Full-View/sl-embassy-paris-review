@@ -31,7 +31,7 @@ export default function BrusselsPage() {
         <Ambassador />
         <Consular notice="consular.notice" />
         <Invest contactHref="/brussels/contact" />
-        <Diaspora />
+        <Diaspora embassy="brussels" />
         <News />
         <ContactCta href="/brussels/contact" />
       </main>

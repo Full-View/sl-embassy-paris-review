@@ -1,11 +1,11 @@
 "use client";
 
-import { useNetlifyForm } from "./netlifyForm";
+import { useNetlifyForm, type EmbassyId } from "./netlifyForm";
 import { T } from "./i18n";
 
 // Submissions go to Netlify Forms as "diaspora-registration" (see public/__forms.html). Before launch: add a GDPR notice.
-export function RegisterForm() {
-  const { status, onSubmit } = useNetlifyForm("diaspora-registration");
+export function RegisterForm({ embassy }: { embassy: EmbassyId }) {
+  const { status, onSubmit } = useNetlifyForm("diaspora-registration", embassy);
 
   return (
     <form className="reg" onSubmit={onSubmit}>
