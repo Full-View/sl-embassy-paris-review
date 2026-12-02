@@ -15,14 +15,16 @@ import {
 import type { ReactNode } from "react";
 import { SOCIAL_LABELS, SocialIcon, type SocialId } from "@/components/shared/BrandIcons";
 import { ContactForm } from "./ContactForm";
-import { T, TBase, TbcBase } from "./i18n";
+import { T, TBase, TbcBase, useLangBase } from "./i18n";
 
 /** Everything that differs between embassies' contact pages. Keys refer to the embassy's own i18n files. */
 export type ContactConfig = {
-  /** Embassy home path, e.g. "/paris". */
+  /** Embassy home path, e.g. "/" or "/brussels". */
   base: string;
   /** Postal address lines, shown as written locally. */
   addressLines: string[];
+  /** Building location [latitude, longitude] for the embedded map. */
+  coords: [number, number];
   phone?: { display: string; tel: string };
   /** Shown highlighted instead of a number while the phone line is unconfirmed. */
   phoneTbcKey?: string;
@@ -50,7 +52,19 @@ function QuickCard({ Icon, title, children }: { Icon: LucideIcon; title: ReactNo
   );
 }
 
+/**
+ * OpenStreetMap embed centred on the building with a marker. OpenStreetMap sets no advertising or tracking
+ * cookies, so the map can load without a consent banner (unlike a Google Maps embed).
+ */
+function osmEmbedUrl([lat, lon]: [number, number]) {
+  const dLat = 0.0022;
+  const dLon = 0.0045;
+  const bbox = [lon - dLon, lat - dLat, lon + dLon, lat + dLat].map((n) => n.toFixed(5)).join(",");
+  return `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat},${lon}`;
+}
+
 export function ContactPage({ config: c }: { config: ContactConfig }) {
+  const { t } = useLangBase();
   const address = c.addressLines.join(", ");
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
   const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`;
@@ -142,11 +156,12 @@ export function ContactPage({ config: c }: { config: ContactConfig }) {
 
           <aside className="cp-side">
             <div className="cp-card cp-map-card">
-              <a className="cp-map" href={mapsUrl} target="_blank" rel="noopener" aria-label={address}>
-                <span className="cp-pin" aria-hidden="true">
-                  <MapPin size={26} strokeWidth={2} />
-                </span>
-              </a>
+              <iframe
+                className="cp-map"
+                src={osmEmbedUrl(c.coords)}
+                title={`${t("contactPage.location")}: ${address}`}
+                loading="lazy"
+              />
               <div className="cp-map-body">
                 <h3>
                   <T k="contactPage.location" />

@@ -1,3 +1,14 @@
 [build]
   command = "bun install && bun run build"
   publish = "out"
+
+# The Paris embassy is now the homepage; keep old links working.
+[[redirects]]
+  from = "/paris"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/paris/contact"
+  to = "/contact"
+  status = 301

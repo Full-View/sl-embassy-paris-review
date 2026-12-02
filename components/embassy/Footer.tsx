@@ -17,7 +17,7 @@ export function Footer({ address }: { address: string }) {
             <span dir="ltr">{address}</span>
           </div>
           <div>
-            <a href="/">
+            <a href="/missions">
               <T k="footer.allMissions" />
             </a>{" "}
             ·{" "}

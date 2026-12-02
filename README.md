@@ -4,9 +4,9 @@ Next.js (App Router, TypeScript), exported as a static site. Package manager: [B
 
 | Route       | Page                                                                      |
 | ----------- | ------------------------------------------------------------------------- |
-| `/`         | Missions Abroad: interactive globe and list of all missions, 11 languages |
-| `/paris`    | Embassy of Sierra Leone in France, 11 languages                           |
-| `/paris/contact` | Paris contact page: address, phone, email, hours, message form       |
+| `/`         | Embassy of Sierra Leone in France (Paris), 11 languages                   |
+| `/contact`  | Paris contact page: address, phone, email, hours, message form            |
+| `/missions` | Missions Abroad: interactive globe and list of all missions, 11 languages |
 | `/brussels` | Embassy of Sierra Leone in Brussels and Mission to the EU, 11 languages   |
 | `/brussels/contact` | Brussels contact page                                             |
 
@@ -33,10 +33,10 @@ designs share class names.
 - `app/(missions)/`: homepage layout, `missions.css`
 - `components/missions/`: `MissionsApp` (page), `Globe` (d3-geo SVG globe), `MissionList`, `data.ts` (types and helpers)
 - `data/missions.json`: missions, homepage translations, leaders. Edit this to add a mission or mark one live
-  (`"live": 1` plus a `url`; use a path like `/paris` for pages in this app, or a full `https://` URL for other sites)
+  (`"live": 1` plus a `url`; use a path like `/brussels` for pages in this app, or a full `https://` URL for other sites)
 - `data/geo.json`: simplified world land, borders and the Sierra Leone outline used by the globe
 - `components/shared/`: language list, the inline startup script every layout uses, and the shared `LanguageMenu`
-- `app/(embassy)/`: layout and `embassy.css` for all embassy pages; one folder per embassy (`paris/`, `brussels/`)
+- `app/(embassy)/`: layout and `embassy.css` for all embassy pages; Paris pages at the group root (`page.tsx`, `contact/`), other embassies in their own folder (`brussels/`)
 - `components/embassy/`: sections every embassy uses (header, hero, consular, invest, diaspora form, footer, motion)
   and the language runtime (`i18n.tsx`, which lists the keys those sections need)
 - Contact pages: `components/embassy/ContactPage.tsx` is the shared layout; each embassy's details (address, phone,

@@ -25,17 +25,17 @@ export default function ParisPage() {
   return (
     <ParisLangProvider>
       <DraftBar />
-      <Header base="/paris" sections={PARIS_NAV} />
+      <Header base="/" sections={PARIS_NAV} />
       <main id="top">
         <Hero variant="paris" creditKey="creditFirstLady" />
         <About />
         <Ambassador />
         <Consular />
-        <Invest contactHref="/paris/contact" />
+        <Invest contactHref="/contact" />
         <Diaspora />
         <Photos />
         <News />
-        <ContactCta href="/paris/contact" />
+        <ContactCta href="/contact" />
       </main>
       <Footer address="7 ter rue Léonard de Vinci, 75116 Paris" />
       <Motion />

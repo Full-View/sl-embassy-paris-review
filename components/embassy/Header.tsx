@@ -22,7 +22,7 @@ export function DraftBar() {
 }
 
 /**
- * Site header. `base` is the embassy's home path (e.g. "/paris"): sections link to `<base>#<id>`, so they work
+ * Site header. `base` is the embassy's home path (e.g. "/" or "/brussels"): sections link to `<base>#<id>`, so they work
  * from the contact page too, and "contact" links to the separate `<base>/contact` page.
  */
 export function Header({
@@ -50,7 +50,7 @@ export function Header({
           {sections.map((id) => (
             <a
               key={id}
-              href={id === "contact" ? `${base}/contact` : `${base}#${id}`}
+              href={id === "contact" ? `${base.replace(/\/$/, "")}/contact` : `${base}#${id}`}
               aria-current={current === id ? "page" : undefined}
             >
               <TBase k={`nav.${id}`} />

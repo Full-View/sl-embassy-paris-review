@@ -15,6 +15,8 @@ export const metadata: Metadata = {
 const config: ContactConfig = {
   base: "/brussels",
   addressLines: ["Avenue de Tervueren 410", "1150 Brussels, Belgium"],
+  // OpenStreetMap's "Ambassade de Sierra Leone" entry at this address.
+  coords: [50.8275241, 4.4450833],
   phone: { display: "+32 2 771 00 53", tel: "+3227710053" },
   emails: [
     { address: "info@be.slembassy.gov.sl", tbcKey: "contact.emailTbc" },

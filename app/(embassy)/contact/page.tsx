@@ -13,8 +13,10 @@ export const metadata: Metadata = {
 };
 
 const config: ContactConfig = {
-  base: "/paris",
+  base: "/",
   addressLines: ["7 ter rue Léonard de Vinci", "75116 Paris, France"],
+  // From the French national address base (BAN), "7T Rue Léonard de Vinci 75116 Paris".
+  coords: [48.87123, 2.286474],
   phoneTbcKey: "contact.phoneTbc",
   emails: [{ address: "head.chancery@fr.slembassy.gov.sl", tbcKey: "contact.emailTbc" }],
   hoursLabelKey: "contact.hours",
@@ -27,7 +29,7 @@ export default function ParisContactPage() {
   return (
     <ParisLangProvider titleKey="nav.contact">
       <DraftBar />
-      <Header base="/paris" sections={PARIS_NAV} current="contact" />
+      <Header base="/" sections={PARIS_NAV} current="contact" />
       <main id="top">
         <ContactPage config={config} />
       </main>
