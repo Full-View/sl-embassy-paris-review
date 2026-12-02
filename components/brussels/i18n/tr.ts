@@ -121,6 +121,8 @@ export const tr: Messages = {
   "form.city": "Şehir ve ülke",
   "form.submit": "Kaydol",
   "form.demoAlert": "Deneme formu. Yayına girişte etkinleştirilecektir.",
+  "form.sent": "Teşekkürler. Mesajınız alındı.",
+  "form.error": "Üzgünüz, bir hata oluştu. Lütfen tekrar deneyin veya Büyükelçiliğe e-posta gönderin.",
 
   "news.kicker": "Haberler",
   "news.title": "Büyükelçilikten",

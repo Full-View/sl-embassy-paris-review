@@ -103,6 +103,8 @@ export const en = {
   "form.city": "City in France",
   "form.submit": "Register",
   "form.demoAlert": "Demo form. It will be switched on at launch.",
+  "form.sent": "Thank you. Your message has been received.",
+  "form.error": "Sorry, something went wrong. Please try again or email the Embassy.",
 
   "photos.kicker": "Photos",
   "photos.title": "The Embassy at work",

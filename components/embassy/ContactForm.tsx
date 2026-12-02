@@ -1,20 +1,21 @@
 "use client";
 
 import { Send } from "lucide-react";
-import type { FormEvent } from "react";
+import { useNetlifyForm } from "./netlifyForm";
 import { T, Tbc, useLang } from "./i18n";
 
-// Demo only. Before launch: connect to the Embassy's inbox or a secure form service and add a GDPR notice.
+// Submissions go to Netlify Forms as "contact" (see public/__forms.html). Before launch: add a GDPR notice.
 export function ContactForm() {
   const { t } = useLang();
-
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    alert(t("form.demoAlert"));
-  }
+  const { status, onSubmit } = useNetlifyForm("contact");
 
   return (
     <form className="cp-form" onSubmit={onSubmit}>
+      <p hidden>
+        <label>
+          Leave this empty <input name="bot-field" tabIndex={-1} autoComplete="off" />
+        </label>
+      </p>
       <div className="cp-row">
         <label>
           <span>
@@ -46,13 +47,18 @@ export function ContactForm() {
         </span>
         <textarea name="message" rows={6} required />
       </label>
-      <button type="submit">
+      <button type="submit" disabled={status === "sending"}>
         <Send size={18} strokeWidth={2} aria-hidden="true" className="flip-rtl" />
         <T k="contactPage.form.send" />
       </button>
       <p className="cp-note">
         <Tbc k="diaspora.tbc" />
       </p>
+      {status === "sent" || status === "error" ? (
+        <p className={`form-status form-status-${status}`} role="status">
+          <T k={status === "sent" ? "form.sent" : "form.error"} />
+        </p>
+      ) : null}
     </form>
   );
 }

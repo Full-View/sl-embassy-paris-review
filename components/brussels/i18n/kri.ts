@@ -126,6 +126,8 @@ export const kri: Messages = {
   "form.city": "Siti ɛn kɔntri",
   "form.submit": "Rɛjista",
   "form.demoAlert": "Dis na dɛmo fɔm. Wi go ɔn am wɛn wi lɔnch.",
+  "form.sent": "Tɛnki. Wi dɔn gɛt yu mɛsej.",
+  "form.error": "Sɔri, sɔntin nɔ go fayn. Duya tray bak ɔ rayt to di Ɛmbasi.",
 
   "news.kicker": "Nyuz",
   "news.title": "Frɔm di Embasi",

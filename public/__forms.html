@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Forms</title>
+  </head>
+  <body>
+    <!--
+      Netlify Forms registers forms from static HTML at deploy time. The live forms are React
+      components (components/embassy/ContactForm.tsx and RegisterForm.tsx) that POST here.
+      Keep the form names and field names in step with those components.
+    -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="bot-field" />
+      <input name="embassy" />
+      <input name="name" />
+      <input name="email" type="email" />
+      <select name="topic">
+        <option value="consular">consular</option>
+        <option value="invest">invest</option>
+        <option value="diaspora">diaspora</option>
+        <option value="other">other</option>
+      </select>
+      <textarea name="message"></textarea>
+    </form>
+
+    <form name="diaspora-registration" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="bot-field" />
+      <input name="embassy" />
+      <input name="name" />
+      <input name="email" type="email" />
+      <input name="phone" type="tel" />
+      <input name="city" />
+    </form>
+  </body>
+</html>

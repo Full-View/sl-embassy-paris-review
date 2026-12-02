@@ -104,6 +104,8 @@ export const kri: Messages = {
   "form.city": "Siti na Frans",
   "form.submit": "Rɛjista",
   "form.demoAlert": "Dis na dɛmo fɔm. Wi go ɔn am wɛn wi lɔnch.",
+  "form.sent": "Tɛnki. Wi dɔn gɛt yu mɛsej.",
+  "form.error": "Sɔri, sɔntin nɔ go fayn. Duya tray bak ɔ rayt to di Ɛmbasi.",
 
   "photos.kicker": "Fɔto dem",
   "photos.title": "Di Embasi de wok",

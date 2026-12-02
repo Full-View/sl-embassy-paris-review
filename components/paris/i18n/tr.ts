@@ -97,6 +97,8 @@ export const tr: Messages = {
   "form.city": "Fransa'da yaşadığınız şehir",
   "form.submit": "Kaydol",
   "form.demoAlert": "Deneme formu. Yayına girişte etkinleştirilecektir.",
+  "form.sent": "Teşekkürler. Mesajınız alındı.",
+  "form.error": "Üzgünüz, bir hata oluştu. Lütfen tekrar deneyin veya Büyükelçiliğe e-posta gönderin.",
 
   "photos.kicker": "Fotoğraflar",
   "photos.title": "Büyükelçilik iş başında",
