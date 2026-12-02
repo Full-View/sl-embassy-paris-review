@@ -127,6 +127,8 @@ export const en = {
   "form.city": "City and country",
   "form.submit": "Register",
   "form.demoAlert": "Demo form. It will be switched on at launch.",
+  "form.sent": "Thank you. Your message has been received.",
+  "form.error": "Sorry, something went wrong. Please try again or email the Embassy.",
 
   "news.kicker": "News",
   "news.title": "From the Embassy",

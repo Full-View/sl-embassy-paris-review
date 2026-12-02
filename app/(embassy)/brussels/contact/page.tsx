@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 };
 
 const config: ContactConfig = {
+  embassy: "brussels",
   base: "/brussels",
   addressLines: ["Avenue de Tervueren 410", "1150 Brussels, Belgium"],
   // OpenStreetMap's "Ambassade de Sierra Leone" entry at this address.

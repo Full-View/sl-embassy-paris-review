@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 };
 
 const config: ContactConfig = {
+  embassy: "paris",
   base: "/",
   addressLines: ["7 ter rue Léonard de Vinci", "75116 Paris, France"],
   // From the French national address base (BAN), "7T Rue Léonard de Vinci 75116 Paris".

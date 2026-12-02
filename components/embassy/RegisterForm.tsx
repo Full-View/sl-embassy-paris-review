@@ -1,19 +1,19 @@
 "use client";
 
-import type { FormEvent } from "react";
-import { T, useLang } from "./i18n";
+import { useNetlifyForm, type EmbassyId } from "./netlifyForm";
+import { T } from "./i18n";
 
-// Demo only. Before launch: connect to the Embassy's inbox or a secure form service and add a GDPR notice.
-export function RegisterForm() {
-  const { t } = useLang();
-
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    alert(t("form.demoAlert"));
-  }
+// Submissions go to Netlify Forms as "diaspora-registration" (see public/__forms.html). Before launch: add a GDPR notice.
+export function RegisterForm({ embassy }: { embassy: EmbassyId }) {
+  const { status, onSubmit } = useNetlifyForm("diaspora-registration", embassy);
 
   return (
     <form className="reg" onSubmit={onSubmit}>
+      <p hidden>
+        <label>
+          Leave this empty <input name="bot-field" tabIndex={-1} autoComplete="off" />
+        </label>
+      </p>
       <label>
         <T k="form.name" />
         <input name="name" autoComplete="name" required />
@@ -30,9 +30,14 @@ export function RegisterForm() {
         <T k="form.city" />
         <input name="city" autoComplete="address-level2" />
       </label>
-      <button type="submit">
+      <button type="submit" disabled={status === "sending"}>
         <T k="form.submit" />
       </button>
+      {status === "sent" || status === "error" ? (
+        <p className={`form-status form-status-${status}`} role="status">
+          <T k={status === "sent" ? "form.sent" : "form.error"} />
+        </p>
+      ) : null}
     </form>
   );
 }

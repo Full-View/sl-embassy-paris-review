@@ -117,6 +117,8 @@ export const ko: Messages = {
   "form.city": "도시 및 국가",
   "form.submit": "등록",
   "form.demoAlert": "데모 양식입니다. 사이트 공개 시 활성화됩니다.",
+  "form.sent": "감사합니다. 메시지가 접수되었습니다.",
+  "form.error": "죄송합니다. 오류가 발생했습니다. 다시 시도하거나 대사관에 이메일을 보내 주십시오.",
 
   "news.kicker": "소식",
   "news.title": "대사관 소식",

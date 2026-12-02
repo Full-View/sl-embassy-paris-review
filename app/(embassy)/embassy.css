@@ -400,3 +400,9 @@ nav.links a[aria-current=page]::after{transform:scaleX(1)}
   .cp-addr{margin-bottom:8px}
 }
 @media (max-width:600px){.cp-card.cp-map-card{padding:0}.cp-map{height:240px}.cp-map-body{padding:18px 20px 20px}}
+
+/* Netlify form status (components/embassy/netlifyForm.ts) */
+.form-status{margin:4px 0 0;padding:10px 12px;border-radius:6px;font-size:14px}
+.form-status-sent{background:#E8F5EC;color:#14532D}
+.form-status-error{background:#FDECEC;color:#8A1C1C}
+form.reg button:disabled,.cp-form button:disabled{opacity:.6;cursor:wait}

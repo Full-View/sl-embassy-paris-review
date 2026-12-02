@@ -105,6 +105,8 @@ export const de: Messages = {
   "form.city": "Wohnort in Frankreich",
   "form.submit": "Registrieren",
   "form.demoAlert": "Demo-Formular. Es wird zum Start freigeschaltet.",
+  "form.sent": "Vielen Dank. Ihre Nachricht ist eingegangen.",
+  "form.error": "Leider ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut oder schreiben Sie der Botschaft.",
 
   "photos.kicker": "Fotos",
   "photos.title": "Die Botschaft im Einsatz",

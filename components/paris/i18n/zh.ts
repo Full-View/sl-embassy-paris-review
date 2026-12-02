@@ -94,6 +94,8 @@ export const zh: Messages = {
   "form.city": "所在法国城市",
   "form.submit": "登记",
   "form.demoAlert": "演示表单，将在网站上线时启用。",
+  "form.sent": "谢谢，您的信息已收到。",
+  "form.error": "抱歉，出现错误。请重试或发送电子邮件至大使馆。",
 
   "photos.kicker": "图片",
   "photos.title": "大使馆工作掠影",

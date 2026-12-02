@@ -32,7 +32,7 @@ export default function ParisPage() {
         <Ambassador />
         <Consular />
         <Invest contactHref="/contact" />
-        <Diaspora />
+        <Diaspora embassy="paris" />
         <Photos />
         <News />
         <ContactCta href="/contact" />

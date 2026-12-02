@@ -71,6 +71,8 @@ export type CommonKey =
   | "form.city"
   | "form.submit"
   | "form.demoAlert"
+  | "form.sent"
+  | "form.error"
   | "footer.allMissions"
   | "footer.immigration"
   | "footer.by";

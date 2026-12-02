@@ -15,10 +15,13 @@ import {
 import type { ReactNode } from "react";
 import { SOCIAL_LABELS, SocialIcon, type SocialId } from "@/components/shared/BrandIcons";
 import { ContactForm } from "./ContactForm";
+import type { EmbassyId } from "./netlifyForm";
 import { T, TBase, TbcBase, useLangBase } from "./i18n";
 
 /** Everything that differs between embassies' contact pages. Keys refer to the embassy's own i18n files. */
 export type ContactConfig = {
+  /** Recorded with each contact-form message so it reaches the right embassy. */
+  embassy: EmbassyId;
   /** Embassy home path, e.g. "/" or "/brussels". */
   base: string;
   /** Postal address lines, shown as written locally. */
@@ -151,7 +154,7 @@ export function ContactPage({ config: c }: { config: ContactConfig }) {
             <p className="cp-intro">
               <T k="contactPage.form.intro" />
             </p>
-            <ContactForm />
+            <ContactForm embassy={c.embassy} />
           </div>
 
           <aside className="cp-side">

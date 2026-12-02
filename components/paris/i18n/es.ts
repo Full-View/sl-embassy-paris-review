@@ -105,6 +105,8 @@ export const es: Messages = {
   "form.city": "Ciudad en Francia",
   "form.submit": "Registrarse",
   "form.demoAlert": "Formulario de demostración. Se activará en el lanzamiento.",
+  "form.sent": "Gracias. Hemos recibido su mensaje.",
+  "form.error": "Lo sentimos, se ha producido un error. Inténtelo de nuevo o escriba a la Embajada.",
 
   "photos.kicker": "Fotos",
   "photos.title": "La Embajada en acción",

@@ -127,6 +127,8 @@ export const fr: Messages = {
   "form.city": "Ville et pays",
   "form.submit": "S'inscrire",
   "form.demoAlert": "Formulaire de démonstration. Il sera activé à la mise en ligne.",
+  "form.sent": "Merci. Votre message a bien été reçu.",
+  "form.error": "Désolé, une erreur s'est produite. Veuillez réessayer ou écrire à l'Ambassade.",
 
   "news.kicker": "Actualités",
   "news.title": "Les nouvelles de l'Ambassade",

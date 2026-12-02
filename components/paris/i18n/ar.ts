@@ -97,6 +97,8 @@ export const ar: Messages = {
   "form.city": "المدينة في فرنسا",
   "form.submit": "تسجيل",
   "form.demoAlert": "نموذج تجريبي. سيتم تفعيله عند الإطلاق.",
+  "form.sent": "شكرًا لك. تم استلام رسالتك.",
+  "form.error": "عذرًا، حدث خطأ. يرجى المحاولة مرة أخرى أو مراسلة السفارة.",
 
   "photos.kicker": "الصور",
   "photos.title": "السفارة في العمل",
