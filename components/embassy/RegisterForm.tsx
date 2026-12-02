@@ -3,7 +3,7 @@
 import { useNetlifyForm, type EmbassyId } from "./netlifyForm";
 import { T } from "./i18n";
 
-// Submissions go to Netlify Forms as "diaspora-registration" (see public/__forms.html). Before launch: add a GDPR notice.
+// Submissions go to the service desk webhook as "diaspora-registration" (see formsConfig.ts). Before launch: add a GDPR notice.
 export function RegisterForm({ embassy }: { embassy: EmbassyId }) {
   const { status, onSubmit } = useNetlifyForm("diaspora-registration", embassy);
 
