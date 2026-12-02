@@ -62,3 +62,7 @@ which sections to show, and set that mission's `url` to `/<city>` in `data/missi
   add a GDPR notice; replace the `#` social links on the contact pages with the verified accounts
 - Brussels: confirm the main email inbox and add the list of honorary consuls
 - Remove the noindex `robots` entries in both layouts and update `public/robots.txt`
+
+
+
+
