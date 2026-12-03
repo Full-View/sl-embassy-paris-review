@@ -34,6 +34,10 @@ export type ContactConfig = {
   emails: { address: string; labelKey?: string; tbcKey?: string }[];
   hoursLabelKey: string;
   hoursKey?: string;
+  /** Opening hours as a timetable: a day range per row, with its times, or no times if closed. */
+  hours?: { dayKey: string; times?: string[] }[];
+  /** Shown instead of times on a closed day. */
+  closedKey?: string;
   hoursTbcKey?: string;
   people?: { labelKey: string; nameKey: string; roleKey?: string }[];
   socials: SocialId[];
@@ -142,8 +146,28 @@ export function ContactPage({ config: c }: { config: ContactConfig }) {
                 <TBase k={c.hoursKey} />
               </p>
             )}
+            {c.hours && (
+              <dl className="cp-hours">
+                {c.hours.map((row) => (
+                  <div key={row.dayKey} className={row.times?.length ? undefined : "closed"}>
+                    <dt>
+                      <TBase k={row.dayKey} />
+                    </dt>
+                    <dd>
+                      {row.times?.length
+                        ? row.times.map((time) => (
+                            <span key={time} dir="ltr">
+                              {time}
+                            </span>
+                          ))
+                        : c.closedKey && <TBase k={c.closedKey} />}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
             {c.hoursTbcKey && (
-              <p className={c.hoursKey ? "cp-small" : undefined}>
+              <p className={c.hoursKey || c.hours ? "cp-small" : undefined}>
                 <TbcBase k={c.hoursTbcKey} />
               </p>
             )}

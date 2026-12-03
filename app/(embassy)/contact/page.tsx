@@ -27,7 +27,12 @@ const config: ContactConfig = {
     { address: "slembassyinfrance@gmail.com", labelKey: "contact.general" },
   ],
   hoursLabelKey: "contact.hours",
-  hoursKey: "contact.hoursValue",
+  hours: [
+    { dayKey: "contact.days.monThu", times: ["10:00–13:00", "14:00–16:00"] },
+    { dayKey: "contact.days.fri", times: ["09:30–12:00"] },
+    { dayKey: "contact.days.weekend" },
+  ],
+  closedKey: "contact.closed",
   hoursTbcKey: "contact.hoursTbc",
   people: [{ labelKey: "contact.head", nameKey: "contact.headName", roleKey: "contact.headRole" }],
   socials: ["facebook", "x", "instagram", "linkedin", "whatsapp", "youtube"],

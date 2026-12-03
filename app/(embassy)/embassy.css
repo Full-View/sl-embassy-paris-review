@@ -320,6 +320,13 @@ nav.links a[aria-current=page]::after{transform:scaleX(1)}
 .cp-big{font-size:21px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
 .cp-email{font-weight:600;text-decoration:none;overflow-wrap:anywhere}
 .cp-small{font-size:14px;color:var(--muted);margin:8px 0 0}
+.cp-hours{margin:0;font-size:14.5px;line-height:1.45}
+.cp-hours>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.cp-hours>div:first-child{padding-top:0}
+.cp-hours>div:last-child{border-bottom:0;padding-bottom:0}
+.cp-hours dt{font-weight:600;color:var(--ink)}
+.cp-hours dd{margin:0;display:flex;flex-direction:column;align-items:flex-end;font-variant-numeric:tabular-nums;color:var(--ink)}
+.cp-hours .closed dd{color:var(--muted)}
 
 .cp-main{padding:44px 20px 80px}
 .cp-main-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
