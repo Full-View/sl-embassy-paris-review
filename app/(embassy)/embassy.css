@@ -301,6 +301,19 @@ nav.links a[aria-current=page]::after{transform:scaleX(1)}
 .page-hero .in > *{animation:hero-in .7s var(--ease-out) both}
 .page-hero h1{animation-delay:.06s}
 .page-hero .lead{animation-delay:.12s}
+/* Contact cards rise in one after another as the page loads. Animates `translate` and fills only backwards, so the
+   hover lift (transform) and the scroll reveal still work once it ends. */
+@keyframes cp-in{from{opacity:0;translate:0 24px}}
+.cp-quick-card{animation:cp-in .7s var(--ease-out) backwards}
+.cp-quick-card:nth-child(1){animation-delay:.18s}
+.cp-quick-card:nth-child(2){animation-delay:.26s}
+.cp-quick-card:nth-child(3){animation-delay:.34s}
+.cp-quick-card:nth-child(4){animation-delay:.42s}
+/* On wide screens the form and map are on screen at load too, so they follow the cards */
+@media (min-width:901px){
+  .cp-form-card,.cp-map-card{animation:cp-in .7s var(--ease-out) .5s backwards}
+  .cp-map-card{animation-delay:.58s}
+}
 .crumbs{display:flex;align-items:center;gap:6px;font-size:14px;margin:0 0 18px;opacity:.85}
 .crumbs a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
 .page-hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(32px,4.6vw,54px);line-height:1.1;margin:0 0 14px}
