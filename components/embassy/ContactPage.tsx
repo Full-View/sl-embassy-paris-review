@@ -29,7 +29,7 @@ export type ContactConfig = {
   /** Building location [latitude, longitude] for the embedded map. */
   coords: [number, number];
   phone?: { display: string; tel: string };
-  /** Shown highlighted instead of a number while the phone line is unconfirmed. */
+  /** Shown highlighted, below the number if there is one, while the phone line is unconfirmed. */
   phoneTbcKey?: string;
   emails: { address: string; labelKey?: string; tbcKey?: string }[];
   hoursLabelKey: string;
@@ -113,12 +113,15 @@ export function ContactPage({ config: c }: { config: ContactConfig }) {
           </QuickCard>
 
           <QuickCard Icon={Phone} title={<T k="contactPage.call" />}>
-            {c.phone ? (
+            {c.phone && (
               <a className="cp-big" href={`tel:${c.phone.tel}`} dir="ltr">
                 {c.phone.display}
               </a>
-            ) : (
-              c.phoneTbcKey && <TbcBase k={c.phoneTbcKey} />
+            )}
+            {c.phoneTbcKey && (
+              <p className={c.phone ? "cp-small" : undefined}>
+                <TbcBase k={c.phoneTbcKey} />
+              </p>
             )}
           </QuickCard>
 
@@ -134,12 +137,15 @@ export function ContactPage({ config: c }: { config: ContactConfig }) {
           </QuickCard>
 
           <QuickCard Icon={Clock} title={<TBase k={c.hoursLabelKey} />}>
-            {c.hoursKey ? (
+            {c.hoursKey && (
               <p>
                 <TBase k={c.hoursKey} />
               </p>
-            ) : (
-              c.hoursTbcKey && <TbcBase k={c.hoursTbcKey} />
+            )}
+            {c.hoursTbcKey && (
+              <p className={c.hoursKey ? "cp-small" : undefined}>
+                <TbcBase k={c.hoursTbcKey} />
+              </p>
             )}
           </QuickCard>
         </div>

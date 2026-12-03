@@ -18,9 +18,16 @@ const config: ContactConfig = {
   addressLines: ["7 ter rue Léonard de Vinci", "75116 Paris, France"],
   // From the French national address base (BAN), "7T Rue Léonard de Vinci 75116 Paris".
   coords: [48.87123, 2.286474],
+  // Phone, Gmail address and hours were found online (PagesJaunes; French Foreign Ministry directory) and are
+  // shown with a "to confirm" note until the Embassy confirms them.
+  phone: { display: "+33 1 42 73 56 13", tel: "+33142735613" },
   phoneTbcKey: "contact.phoneTbc",
-  emails: [{ address: "head.chancery@fr.slembassy.gov.sl", tbcKey: "contact.emailTbc" }],
+  emails: [
+    { address: "head.chancery@fr.slembassy.gov.sl", tbcKey: "contact.emailTbc" },
+    { address: "slembassyinfrance@gmail.com", labelKey: "contact.general" },
+  ],
   hoursLabelKey: "contact.hours",
+  hoursKey: "contact.hoursValue",
   hoursTbcKey: "contact.hoursTbc",
   people: [{ labelKey: "contact.head", nameKey: "contact.headName", roleKey: "contact.headRole" }],
   socials: ["facebook", "x", "instagram", "linkedin", "whatsapp", "youtube"],
