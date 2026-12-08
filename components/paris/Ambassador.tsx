@@ -1,4 +1,4 @@
-import { T, Tbc, type MessageKey } from "./i18n";
+import { T, type MessageKey } from "./i18n";
 
 const PARAGRAPHS: MessageKey[] = ["amb.p1", "amb.p2", "amb.p3", "amb.p4"];
 
@@ -6,9 +6,7 @@ export function Ambassador() {
   return (
     <section className="alt" id="ambassador">
       <div className="wrap welcome">
-        <div className="portrait">
-          <Tbc k="amb.portraitTbc" />
-        </div>
+        <img className="portrait amb-photo" src="/images/Ambassador_paris.jpeg" alt="" />
         <div>
           <p className="kicker">
             <T k="amb.kicker" />

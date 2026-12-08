@@ -12,9 +12,9 @@ const pillars: { Icon: LucideIcon; green: boolean; k: "diplomacy" | "trade" | "c
 
 /** Head of State, Vice President and Ambassador. Add `photo` paths once the official portraits arrive. */
 const leaders: { name: MessageKey; role: MessageKey; photo?: string }[] = [
-  { name: "leaders.president.name", role: "leaders.president.role" },
-  { name: "leaders.vp.name", role: "leaders.vp.role" },
-  { name: "amb.name", role: "amb.title" },
+  { name: "leaders.president.name", role: "leaders.president.role", photo: "/images/president.jpeg" },
+  { name: "leaders.vp.name", role: "leaders.vp.role", photo: "/images/vice-president.jpg" },
+  { name: "amb.name", role: "amb.title", photo: "/images/Ambassador_paris.jpeg" },
 ];
 
 export function About() {
