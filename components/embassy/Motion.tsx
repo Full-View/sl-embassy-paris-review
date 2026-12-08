@@ -9,6 +9,7 @@ const REVEAL_SELECTOR = [
   "section .intro",
   ".feature",
   ".card",
+  ".person",
   ".acc",
   ".acc-count",
   ".cp-card:not(.cp-quick-card)",

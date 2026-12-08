@@ -3,6 +3,7 @@
  * webhook that creates a card on the "SL Embassy – Paris" Trello board, list "New Requests".
  *
  * Fields sent: form, embassy, title, name, email, topic, message, phone, city, submitted_at, page.
+ * The Paris registration form sends address, sl_address and sl_contact instead of city: map them in the Make scenario.
  * The URL is public by nature (it is used from the browser). Make scenario:
  * "SL Embassy website forms → Trello". The browser drops honeypot (spam-trap) submissions.
  */

@@ -50,13 +50,13 @@ export function Consular({ notice }: { notice?: string }) {
               <T k="consular.passports.body" />
             </p>
             <ul>
-              <li className="tbc">
+              <li>
                 <T k="consular.passports.requirements" />
               </li>
-              <li className="tbc">
+              <li>
                 <T k="consular.passports.fees" />
               </li>
-              <li className="tbc">
+              <li>
                 <T k="consular.passports.time" />
               </li>
             </ul>

@@ -16,7 +16,7 @@ import type { ReactNode } from "react";
 import { SOCIAL_LABELS, SocialIcon, type SocialId } from "@/components/shared/BrandIcons";
 import { ContactForm } from "./ContactForm";
 import type { EmbassyId } from "./netlifyForm";
-import { T, TBase, TbcBase, useLangBase } from "./i18n";
+import { T, TBase, useLangBase } from "./i18n";
 
 /** Everything that differs between embassies' contact pages. Keys refer to the embassy's own i18n files. */
 export type ContactConfig = {
@@ -122,22 +122,12 @@ export function ContactPage({ config: c }: { config: ContactConfig }) {
                 {c.phone.display}
               </a>
             )}
-            {c.phoneTbcKey && (
-              <p className={c.phone ? "cp-small" : undefined}>
-                <TbcBase k={c.phoneTbcKey} />
-              </p>
-            )}
           </QuickCard>
 
           <QuickCard Icon={Mail} title={<T k="contactPage.write" />}>
             <a className="cp-email" href={`mailto:${primaryEmail.address}`} dir="ltr">
               {primaryEmail.address}
             </a>
-            {primaryEmail.tbcKey && (
-              <p className="cp-small">
-                <TbcBase k={primaryEmail.tbcKey} />
-              </p>
-            )}
           </QuickCard>
 
           <QuickCard Icon={Clock} title={<TBase k={c.hoursLabelKey} />}>
@@ -165,11 +155,6 @@ export function ContactPage({ config: c }: { config: ContactConfig }) {
                   </div>
                 ))}
               </dl>
-            )}
-            {c.hoursTbcKey && (
-              <p className={c.hoursKey || c.hours ? "cp-small" : undefined}>
-                <TbcBase k={c.hoursTbcKey} />
-              </p>
             )}
           </QuickCard>
         </div>
@@ -268,7 +253,7 @@ export function ContactPage({ config: c }: { config: ContactConfig }) {
               </p>
               <div className="cp-social">
                 {c.socials.map((id) => (
-                  <a key={id} href="#" className="tbc" aria-label={SOCIAL_LABELS[id]}>
+                  <a key={id} href="#" aria-label={SOCIAL_LABELS[id]}>
                     <SocialIcon id={id} />
                     <span>{SOCIAL_LABELS[id]}</span>
                   </a>
@@ -276,7 +261,7 @@ export function ContactPage({ config: c }: { config: ContactConfig }) {
               </div>
               {c.noteKey && (
                 <p className="cp-small cp-honorary">
-                  <TBase k={c.noteKey} /> {c.noteTbcKey && <TbcBase k={c.noteTbcKey} />}
+                  <TBase k={c.noteKey} />
                 </p>
               )}
             </div>

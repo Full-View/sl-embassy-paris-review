@@ -61,6 +61,13 @@ which sections to show, and set that mission's `url` to `/<city>` in `data/missi
   `components/embassy/RegisterForm.tsx` and `components/embassy/ContactForm.tsx` to a real inbox or form service and
   add a GDPR notice; replace the `#` social links on the contact pages with the verified accounts
 - Brussels: confirm the main email inbox and add the list of honorary consuls
+- Paris: the coat of arms (`public/images/coat-of-arms.webp`) comes from Wikimedia Commons under CC BY-SA 3.0 and is
+  credited in the footer; swap in the Government's official artwork if available and drop the credit
+  (`creditKey` on the Paris `Footer`)
+- Paris: the diaspora form sends `address`, `sl_address` and `sl_contact` (instead of `city`); map these fields in
+  the Make scenario so they reach the Trello card
+- Paris: add the official portraits (Ambassador, President, Vice President, staff) by setting `photo` in
+  `components/paris/About.tsx` and `components/paris/Staff.tsx`, and the portrait in `components/paris/Ambassador.tsx`
 - Remove the noindex `robots` entries in both layouts and update `public/robots.txt`
 
 

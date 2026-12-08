@@ -2,8 +2,11 @@ import { T, Tbc } from "./i18n";
 import type { EmbassyId } from "./netlifyForm";
 import { RegisterForm } from "./RegisterForm";
 
-/** `embassy` is recorded with each registration so it reaches the right embassy. */
-export function Diaspora({ embassy }: { embassy: EmbassyId }) {
+/**
+ * `embassy` is recorded with each registration so it reaches the right embassy.
+ * `extended` asks for addresses in France and Sierra Leone and a contact in Sierra Leone (see RegisterForm).
+ */
+export function Diaspora({ embassy, extended }: { embassy: EmbassyId; extended?: boolean }) {
   return (
     <section id="diaspora">
       <div className="wrap contact">
@@ -21,7 +24,7 @@ export function Diaspora({ embassy }: { embassy: EmbassyId }) {
             <Tbc k="diaspora.tbc" />
           </p>
         </div>
-        <RegisterForm embassy={embassy} />
+        <RegisterForm embassy={embassy} extended={extended} />
       </div>
     </section>
   );

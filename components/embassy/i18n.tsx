@@ -36,15 +36,10 @@ export type CommonKey =
   | "consular.visa.link"
   | "consular.passports.title"
   | "consular.passports.body"
-  | "consular.passports.requirements"
-  | "consular.passports.fees"
-  | "consular.passports.time"
   | "consular.emergency.title"
   | "consular.emergency.body"
-  | "consular.emergency.tbc"
   | "consular.legal.title"
   | "consular.legal.body"
-  | "consular.legal.tbc"
   | "consular.scam.title"
   | "consular.scam.body"
   | "invest.kicker"
@@ -77,8 +72,21 @@ export type CommonKey =
   | "footer.immigration"
   | "footer.by";
 
+/**
+ * Extra keys needed only by the shared Consular section. An embassy with its own consular section (Paris)
+ * can leave them out.
+ */
+export type ConsularCardKey =
+  | "consular.passports.requirements"
+  | "consular.passports.fees"
+  | "consular.passports.time"
+  | "consular.emergency.tbc"
+  | "consular.legal.tbc";
+
 /** Shape check for an embassy's English file: all common keys, plus any of its own. */
 export type EmbassyMessages = Record<CommonKey, string> & Record<string, string>;
+/** Add this to the shape check when the embassy uses the shared Consular section. */
+export type SharedConsularMessages = Record<ConsularCardKey, string>;
 
 type LangContextValue = {
   lang: string;
@@ -152,16 +160,13 @@ export function TBase({ k }: { k: string }) {
   return <>{useLangBase().t(k)}</>;
 }
 
-export function TbcBase({ k }: { k: string }) {
-  return (
-    <span className="tbc">
-      <TBase k={k} />
-    </span>
-  );
+/** Review notes ("to be confirmed") are no longer shown on the site. */
+export function TbcBase(_props: { k: string }) {
+  return null;
 }
 
 /** Keys every embassy page can use: the common ones plus the shared contact-page text. */
-export type SharedKey = CommonKey | ContactPageKey;
+export type SharedKey = CommonKey | ConsularCardKey | ContactPageKey;
 
 /** Typed helpers for the shared components. */
 export const useLang = useLangBase as () => Omit<LangContextValue, "t"> & { t: (key: SharedKey) => string };

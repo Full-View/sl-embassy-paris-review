@@ -1,9 +1,12 @@
 import { Flag } from "./Flag";
-import { T } from "./i18n";
+import { T, TBase } from "./i18n";
 import { Year } from "./Year";
 
-/** `address` is the postal address, shown as written locally (not translated). */
-export function Footer({ address }: { address: string }) {
+/**
+ * `address` is the postal address, shown as written locally (not translated).
+ * `creditKey` optionally adds a small credit line (e.g. for the coat of arms image).
+ */
+export function Footer({ address, creditKey }: { address: string; creditKey?: string }) {
   return (
     <>
       <Flag />
@@ -35,6 +38,12 @@ export function Footer({ address }: { address: string }) {
           </div>
           <div className="by">
             © <Year /> <T k="footer.by" />
+            {creditKey && (
+              <>
+                <br />
+                <TBase k={creditKey} />
+              </>
+            )}
           </div>
         </div>
       </footer>

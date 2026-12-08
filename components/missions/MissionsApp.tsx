@@ -80,7 +80,6 @@ export function MissionsApp() {
 
   return (
     <>
-      <div className="draft">{t("draft")}</div>
       <div className="trn" hidden={!tr}>
         {tr}
       </div>

@@ -1,4 +1,4 @@
-import type { EmbassyMessages } from "@/components/embassy/i18n";
+import type { EmbassyMessages, SharedConsularMessages } from "@/components/embassy/i18n";
 
 /**
  * English text for the Brussels embassy page. This is the source of truth: every other language file must
@@ -163,7 +163,7 @@ export const en = {
 };
 
 // The shared embassy sections (header, hero, consular, invest, diaspora, footer) need all their keys here.
-en satisfies EmbassyMessages;
+en satisfies EmbassyMessages & SharedConsularMessages;
 
 export type MessageKey = keyof typeof en;
 export type Messages = Record<MessageKey, string>;

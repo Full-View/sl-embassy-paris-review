@@ -3,6 +3,7 @@ import { ContactPage, type ContactConfig } from "@/components/embassy/ContactPag
 import { Footer } from "@/components/embassy/Footer";
 import { DraftBar, Header } from "@/components/embassy/Header";
 import { Motion } from "@/components/embassy/Motion";
+import { COAT_OF_ARMS_SRC } from "@/components/paris/Emblems";
 import { ParisLangProvider } from "@/components/paris/i18n";
 import { PARIS_NAV } from "@/components/paris/nav";
 
@@ -18,14 +19,11 @@ const config: ContactConfig = {
   addressLines: ["7 ter rue Léonard de Vinci", "75116 Paris, France"],
   // From the French national address base (BAN), "7T Rue Léonard de Vinci 75116 Paris".
   coords: [48.87123, 2.286474],
-  // Phone, Gmail address and hours were found online (PagesJaunes; French Foreign Ministry directory) and are
-  // shown with a "to confirm" note until the Embassy confirms them.
+  // Phone and hours were found online (PagesJaunes) and are shown with a "to confirm" note until the Embassy
+  // confirms them. The Embassy asked to publish info@ only (Head of Chancery address removed, Dec 2026 review).
   phone: { display: "+33 1 42 73 56 13", tel: "+33142735613" },
   phoneTbcKey: "contact.phoneTbc",
-  emails: [
-    { address: "head.chancery@fr.slembassy.gov.sl", tbcKey: "contact.emailTbc" },
-    { address: "slembassyinfrance@gmail.com", labelKey: "contact.general" },
-  ],
+  emails: [{ address: "info@fr.slembassy.gov.sl", labelKey: "contact.general", tbcKey: "contact.emailTbc" }],
   hoursLabelKey: "contact.hours",
   hours: [
     { dayKey: "contact.days.monThu", times: ["10:00–13:00", "14:00–16:00"] },
@@ -34,19 +32,19 @@ const config: ContactConfig = {
   ],
   closedKey: "contact.closed",
   hoursTbcKey: "contact.hoursTbc",
-  people: [{ labelKey: "contact.head", nameKey: "contact.headName", roleKey: "contact.headRole" }],
-  socials: ["facebook", "x", "instagram", "linkedin", "whatsapp", "youtube"],
+  // Facebook link to come; X and Instagram accounts are being opened. LinkedIn, WhatsApp and YouTube removed.
+  socials: ["facebook", "x", "instagram"],
 };
 
 export default function ParisContactPage() {
   return (
     <ParisLangProvider titleKey="nav.contact">
       <DraftBar />
-      <Header base="/" sections={PARIS_NAV} current="contact" />
+      <Header base="/" sections={PARIS_NAV} current="contact" emblemSrc={COAT_OF_ARMS_SRC} />
       <main id="top">
         <ContactPage config={config} />
       </main>
-      <Footer address="7 ter rue Léonard de Vinci, 75116 Paris" />
+      <Footer address="7 ter rue Léonard de Vinci, 75116 Paris" creditKey="footer.coaCredit" />
       <Motion />
     </ParisLangProvider>
   );

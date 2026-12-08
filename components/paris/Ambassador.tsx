@@ -1,4 +1,6 @@
-import { T, Tbc } from "./i18n";
+import { T, Tbc, type MessageKey } from "./i18n";
+
+const PARAGRAPHS: MessageKey[] = ["amb.p1", "amb.p2", "amb.p3", "amb.p4"];
 
 export function Ambassador() {
   return (
@@ -12,13 +14,17 @@ export function Ambassador() {
             <T k="amb.kicker" />
           </p>
           <blockquote>
-            <Tbc k="amb.draftTbc" /> <T k="amb.quote" />
+            {PARAGRAPHS.map((k) => (
+              <p key={k}>
+                <T k={k} />
+              </p>
+            ))}
           </blockquote>
           <p className="sig">
             <b>
               <T k="amb.name" />
             </b>
-            <T k="amb.title" /> <Tbc k="amb.titleTbc" />
+            <T k="amb.title" />
           </p>
         </div>
       </div>

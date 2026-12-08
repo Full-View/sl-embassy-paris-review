@@ -1,5 +1,31 @@
 # Paris Embassy Website – Content Questionnaire (pre-filled)
 
+## Status after the Embassy's review (December 2026)
+
+The Embassy returned the questionnaire and a marked-up review of the site. These answers are now on the site:
+
+- Letters of credence photo: caption correct, September 2025, people correct, credit Élysée. Presented to President Macron.
+- Ambassador's title: "Ambassador Extraordinary and Plenipotentiary of the Republic of Sierra Leone to the French Republic".
+- Final welcome address from the Ambassador received and published. Embassy opened April 2025; letters of credence presented 4 September 2025.
+- Passports are issued only in Freetown (Immigration). The Embassy issues consular cards and documents in lieu of passport. Fees not to be published.
+- Emergency travel documents: all Sierra Leonean citizens; requirements and fee from the Embassy directly.
+- Legalisation: birth, marriage, divorce and death certificates, academic certificates, adoption documents, affidavits.
+- Diaspora registrations to go to info@fr.slembassy.gov.sl. Form now asks for address in France, address and contact in Sierra Leone.
+- Contact: publish info@fr.slembassy.gov.sl only; Head of Chancery removed from the contact page (now in the staff section). Socials: Facebook (link to come), X and Instagram (being opened); LinkedIn, WhatsApp and YouTube removed.
+- Photos 1, 2 and 7 captioned. News: "Official visit of His Excellency Dr Mohamed Juldeh Jalloh". Photos and news merged; new staff section.
+- Trade and investment, tourism and "Connect with the Embassy" text rewritten as marked up.
+
+Still needed from the Embassy:
+
+- The Ambassador's portrait file.
+- Official portraits of the President, Vice President and staff; names and titles of the other staff members; whether to list the Deputy Head of Mission.
+- Other accreditations of the Ambassador, if any.
+- How visa applicants can use the Embassy (the review asks to encourage applying through the Embassy).
+- Date, summary and photo for the Vice President's visit; captions, dates and credits for photos 3–6 and 8–15.
+- Telephone number, opening hours, consular inbox, Facebook link, GDPR privacy notice details, contact-form inbox, approval sign-off.
+
+## Original pre-filled questionnaire
+
 Some answers below were found in public sources. They are marked **Found online, please confirm** and give the source. Please tick each one or write the correct answer. Questions without a pre-filled answer still need an answer from the Embassy.
 
 ## 1. About the Embassy (home page)

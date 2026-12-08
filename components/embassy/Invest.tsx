@@ -13,8 +13,11 @@ const cards: { k: "invest" | "visit" | "talk"; green: boolean }[] = [
   { k: "talk", green: false },
 ];
 
-/** `contactHref` is where "Get in touch" leads (the embassy's contact page). */
-export function Invest({ contactHref }: { contactHref: string }) {
+/**
+ * `contactHref` is where "Get in touch" leads (the embassy's contact page).
+ * `showSliepa` (default true) shows the sliepa.gov.sl link under "Invest".
+ */
+export function Invest({ contactHref, showSliepa = true }: { contactHref: string; showSliepa?: boolean }) {
   return (
     <section className="alt" id="invest">
       <div className="wrap">
@@ -48,7 +51,7 @@ export function Invest({ contactHref }: { contactHref: string }) {
               <p>
                 <T k={`invest.${c.k}.body`} />
               </p>
-              {c.k === "invest" && (
+              {c.k === "invest" && showSliepa && (
                 <p>
                   <a href="https://sliepa.gov.sl" target="_blank" rel="noopener">
                     sliepa.gov.sl
