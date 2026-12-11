@@ -9,9 +9,9 @@ export function Hero() {
   return (
     <div className="hero paris">
       <figure className="hero-photo">
-        <img src="/images/hero.jpg" alt={t("hero.photoAlt")} />
+        <img src="/images/hero-bio-macron.jpg" alt={t("hero.photoAlt")} />
         <figcaption>
-          <T k="creditFirstLady" />
+          <T k="creditStateHouse" />
         </figcaption>
       </figure>
       <div className="in">

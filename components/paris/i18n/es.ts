@@ -26,10 +26,11 @@ export const es: Messages = {
   "hero.accredited": "Acreditada ante la República Francesa.",
   "hero.accreditedTbc": "Añadir otros países u organizaciones internacionales ante los que esté acreditado el Embajador",
   "hero.motto": "Unity · Freedom · Justice",
-  "hero.photoAlt": "Una delegación de Sierra Leona en París.",
+  "hero.photoAlt": "El presidente de Sierra Leona, Julius Maada Bio, estrecha la mano del presidente de Francia, Emmanuel Macron.",
   "hero.coatOfArms": "Escudo de armas de la República de Sierra Leona",
   "hero.flag": "Bandera de Sierra Leona",
   creditFirstLady: "Foto: Oficina de la Primera Dama",
+  creditStateHouse: "Foto: State House, Sierra Leona",
 
   "about.kicker": "Sobre la Embajada",
   "about.title": "Una nueva misión en París",

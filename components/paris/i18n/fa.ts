@@ -25,10 +25,11 @@ export const fa: Messages = {
   "hero.accredited": "مأمور در جمهوری فرانسه.",
   "hero.accreditedTbc": "سایر کشورها یا سازمان‌های بین‌المللی را که سفیر نزد آن‌ها نیز مأمور است اضافه کنید",
   "hero.motto": "Unity · Freedom · Justice",
-  "hero.photoAlt": "هیئتی از سیرالئون در پاریس.",
+  "hero.photoAlt": "جولیوس مادا بیو، رئیس‌جمهور سیرالئون، با امانوئل مکرون، رئیس‌جمهور فرانسه، دست می‌دهد.",
   "hero.coatOfArms": "نشان ملی جمهوری سیرالئون",
   "hero.flag": "پرچم سیرالئون",
   creditFirstLady: "عکس: دفتر بانوی اول",
+  creditStateHouse: "عکس: دفتر ریاست‌جمهوری سیرالئون",
 
   "about.kicker": "دربارهٔ سفارت",
   "about.title": "نمایندگی‌ای تازه در پاریس",

@@ -26,10 +26,11 @@ export const kri: Messages = {
   "hero.accredited": "Akrɛditɛd to di Frɛnch Ripɔblik.",
   "hero.accreditedTbc": "Ad ɛni ɔda kɔntri ɔ intanashɔnal ɔganayzeshɔn we di Ambasada akrɛditɛd to",
   "hero.motto": "Unity · Freedom · Justice",
-  "hero.photoAlt": "Salone dɛligeshɔn na Paris.",
+  "hero.photoAlt": "Salone Prɛzidɛnt Julius Maada Bio de shek an wit Frans Prɛzidɛnt Emmanuel Macron.",
   "hero.coatOfArms": "Kot ɔf ams fɔ di Ripɔblik ɔf Siera Liɔn",
   "hero.flag": "Salone flag",
   creditFirstLady: "Fɔto: Ɔfis fɔ di Fɔs Ledi",
+  creditStateHouse: "Fɔto: Stet Haus, Salone",
 
   "about.kicker": "Bɔt di Embasi",
   "about.title": "Nyu mishɔn na Paris",

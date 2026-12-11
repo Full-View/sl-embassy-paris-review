@@ -25,10 +25,11 @@ export const zh: Messages = {
   "hero.accredited": "派驻法兰西共和国。",
   "hero.accreditedTbc": "请补充大使兼任的其他国家或国际组织",
   "hero.motto": "Unity · Freedom · Justice",
-  "hero.photoAlt": "塞拉利昂代表团在巴黎。",
+  "hero.photoAlt": "塞拉利昂总统朱利叶斯·马达·比奥与法国总统埃马纽埃尔·马克龙握手。",
   "hero.coatOfArms": "塞拉利昂共和国国徽",
   "hero.flag": "塞拉利昂国旗",
   creditFirstLady: "图片：第一夫人办公室",
+  creditStateHouse: "图片：塞拉利昂总统府",
 
   "about.kicker": "关于大使馆",
   "about.title": "在巴黎的新使馆",

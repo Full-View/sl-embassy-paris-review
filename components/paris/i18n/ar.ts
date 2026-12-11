@@ -25,10 +25,11 @@ export const ar: Messages = {
   "hero.accredited": "معتمدة لدى الجمهورية الفرنسية.",
   "hero.accreditedTbc": "أضيفوا أي دول أو منظمات دولية أخرى السفير معتمد لديها",
   "hero.motto": "Unity · Freedom · Justice",
-  "hero.photoAlt": "وفد من سيراليون في باريس.",
+  "hero.photoAlt": "رئيس سيراليون جوليوس مادا بيو يصافح الرئيس الفرنسي إيمانويل ماكرون.",
   "hero.coatOfArms": "شعار جمهورية سيراليون",
   "hero.flag": "علم سيراليون",
   creditFirstLady: "الصورة: مكتب السيدة الأولى",
+  creditStateHouse: "الصورة: مقر الرئاسة، سيراليون",
 
   "about.kicker": "عن السفارة",
   "about.title": "بعثة جديدة في باريس",

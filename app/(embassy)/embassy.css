@@ -111,7 +111,7 @@ footer .by{opacity:.7}
 
 /* Paris hero: photo shown in full above the text; coat of arms and flag above the title */
 .hero-photo{margin:0;position:relative;z-index:1;background:var(--blue-dk)}
-.hero-photo img{display:block;width:100%;height:clamp(240px,42vw,480px);object-fit:cover;object-position:center 35%}
+.hero-photo img{display:block;width:100%;height:clamp(240px,42vw,480px);object-fit:cover;object-position:center 22%}
 .hero-photo figcaption{position:absolute;inset-inline-end:0;bottom:0;color:#fff;background:rgba(11,61,107,.72);font-size:12px;padding:5px 12px;border-start-start-radius:8px}
 .hero.paris .in{padding-top:48px}
 .hero.paris:after{top:auto;bottom:-160px}

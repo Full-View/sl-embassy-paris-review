@@ -25,10 +25,11 @@ export const tr: Messages = {
   "hero.accredited": "Fransa Cumhuriyeti nezdinde akredite.",
   "hero.accreditedTbc": "Büyükelçinin akredite olduğu diğer ülkeleri veya uluslararası kuruluşları ekleyin",
   "hero.motto": "Unity · Freedom · Justice",
-  "hero.photoAlt": "Paris'te bir Sierra Leone heyeti.",
+  "hero.photoAlt": "Sierra Leone Cumhurbaşkanı Julius Maada Bio, Fransa Cumhurbaşkanı Emmanuel Macron ile tokalaşıyor.",
   "hero.coatOfArms": "Sierra Leone Cumhuriyeti arması",
   "hero.flag": "Sierra Leone bayrağı",
   creditFirstLady: "Fotoğraf: First Lady Ofisi",
+  creditStateHouse: "Fotoğraf: Sierra Leone Cumhurbaşkanlığı (State House)",
 
   "about.kicker": "Büyükelçilik hakkında",
   "about.title": "Paris'te yeni bir temsilcilik",

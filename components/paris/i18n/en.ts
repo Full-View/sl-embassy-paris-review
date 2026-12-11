@@ -31,10 +31,11 @@ export const en = {
   "hero.accredited": "Accredited to the French Republic.",
   "hero.accreditedTbc": "Add any other countries or international organisations the Ambassador is accredited to",
   "hero.motto": "Unity · Freedom · Justice",
-  "hero.photoAlt": "A Sierra Leone delegation in Paris.",
+  "hero.photoAlt": "President Julius Maada Bio of Sierra Leone shakes hands with President Emmanuel Macron of France.",
   "hero.coatOfArms": "Coat of arms of the Republic of Sierra Leone",
   "hero.flag": "Flag of Sierra Leone",
   creditFirstLady: "Photo: Office of the First Lady",
+  creditStateHouse: "Photo: State House, Sierra Leone",
 
   "about.kicker": "About the Embassy",
   "about.title": "A new mission in Paris",

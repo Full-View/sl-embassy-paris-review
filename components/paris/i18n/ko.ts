@@ -25,10 +25,11 @@ export const ko: Messages = {
   "hero.accredited": "프랑스 공화국 주재.",
   "hero.accreditedTbc": "대사가 겸임하는 다른 국가 또는 국제기구가 있으면 추가해 주세요",
   "hero.motto": "Unity · Freedom · Justice",
-  "hero.photoAlt": "파리를 방문한 시에라리온 대표단.",
+  "hero.photoAlt": "줄리어스 마다 비오 시에라리온 대통령과 에마뉘엘 마크롱 프랑스 대통령이 악수하고 있다.",
   "hero.coatOfArms": "시에라리온 공화국 국장",
   "hero.flag": "시에라리온 국기",
   creditFirstLady: "사진: 영부인실",
+  creditStateHouse: "사진: 시에라리온 대통령실",
 
   "about.kicker": "대사관 소개",
   "about.title": "파리의 새 공관",
