@@ -7,16 +7,7 @@ type Photo = { src: string; credit?: boolean };
 const official: Photo[] = [
   { src: "official-01" },
   { src: "official-02" },
-  { src: "official-03" },
-  { src: "official-04", credit: true },
-  { src: "official-05" },
-  { src: "official-06" },
   { src: "official-07" },
-  { src: "official-08" },
-  { src: "official-09" },
-  { src: "official-10" },
-  { src: "official-11" },
-  { src: "official-12", credit: true },
 ];
 
 const community: Photo[] = [{ src: "community-01" }, { src: "community-02" }, { src: "community-03" }];
